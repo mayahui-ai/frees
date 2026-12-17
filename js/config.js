@@ -17,8 +17,8 @@
     from: '惦记你的人',                     // 署名
     occasion: 'birthday',                   // 场景
     layout: 'portrait',                     // 版式：portrait 手机竖屏 / scroll 横卷 / folding 屏风
-    theme: 'aurora',                        // 主题
-    effect: 'fireworks',                    // 粒子效果
+    theme: 'christmas',                     // 主题（默认圣诞）
+    effect: 'snow',                         // 粒子效果（默认飘雪）
     font: 'song',                           // 卡面字体 kai / song / hei
     music: 'off',                           // 背景音乐：'off' 或 data:audio 音频（用户上传）
     voice: 'off',                           // 语音祝福：'off' 或 data:audio（编辑器现场录制）
@@ -279,7 +279,7 @@
     {
       name: '平安落雪',
       desc: '雾青 · 飘雪',
-      cfg: { occasion: 'christmas', theme: 'midnight', effect: 'snow', font: 'song', title: '平安喜乐', message: '铃儿响，雪落下来的声音很轻。\n愿你平安喜乐，\n所念的人都在身边。' }
+      cfg: { occasion: 'christmas', theme: 'christmas', effect: 'snow', font: 'song', title: '平安喜乐', message: '铃儿响，雪落下来的声音很轻。\n愿你平安喜乐，\n所念的人都在身边。' }
     },
     {
       name: '星落是你',
@@ -358,7 +358,7 @@
   var LINK_CUSTOM_CHARS = 260000;
 
   /* 兜底白名单；若 themes.js / effects.js 已加载，则优先用它们的注册表 */
-  var FALLBACK_THEMES = ['aurora', 'midnight', 'sakura', 'sunset', 'night', 'ink', 'neon', 'ticket', 'paper'];
+  var FALLBACK_THEMES = ['aurora', 'midnight', 'sakura', 'sunset', 'night', 'ink', 'neon', 'ticket', 'paper', 'christmas'];
   var FALLBACK_EFFECTS = ['fireworks', 'confetti', 'starfield', 'snow', 'petals', 'meteor', 'lantern', 'fireflies', 'aurora', 'bubbles',
     'textfireworks', 'startrail', 'ocean', 'dandelion', 'rainglass', 'matrix', 'paperplane'];
   var FALLBACK_FONTS = ['kai', 'song', 'hei'];
