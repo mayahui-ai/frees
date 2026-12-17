@@ -172,7 +172,7 @@
       (window.HANABI_GALLERY || []).forEach(function (item) {
         var cfg = C.fromHash('#' + item.code);
         var theme = TH.get(cfg.theme);
-        var fortune = C.fortuneOf(item.code);
+        var fortune = C.fortuneOf(item.code, cfg.occasion);
         var oc = C.OCCASIONS[cfg.occasion];
 
         var card = document.createElement('a');
