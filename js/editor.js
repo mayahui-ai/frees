@@ -27,6 +27,7 @@
     swShine: $('swShine'),
     swDoodle: $('swDoodle'),
     swSpectrum: $('swSpectrum'),
+    swAutoMusic: $('swAutoMusic'),
     swTrail: $('swTrail'),
     themeGroup: $('themeGroup'),
     effectGroup: $('effectGroup'),
@@ -370,6 +371,7 @@
    ['swShine', 'shine', '一道金光周期性扫过标题'],
    ['swDoodle', 'doodle', '标题上方一笔笔画出小涂鸦'],
    ['swSpectrum', 'spectrum', '有背景音乐时，卡面底部随旋律跳动'],
+   ['swAutoMusic', 'autoMusic', '没上传音乐时，按场景自动播放一段节日旋律（八音盒音色，无需联网）'],
    ['swShake', 'shake', '收卡人摇一摇手机，漫天彩带（会请求传感器权限）']
   ].forEach(function (pair) {
     var el = els[pair[0]], key = pair[1];
@@ -580,7 +582,7 @@
       });
     });
     /* 细节开关跟着状态走（模板/手气可能整体改写配置） */
-    [['swTrail', 'trail'], ['swShine', 'shine'], ['swDoodle', 'doodle'], ['swSpectrum', 'spectrum'], ['swShake', 'shake']]
+    [['swTrail', 'trail'], ['swShine', 'shine'], ['swDoodle', 'doodle'], ['swSpectrum', 'spectrum'], ['swAutoMusic', 'autoMusic'], ['swShake', 'shake']]
       .forEach(function (pair) {
         var el = els[pair[0]];
         if (el) el.checked = state[pair[1]] === 'on';
@@ -1518,7 +1520,7 @@
       }
       if (location.protocol === 'file:') els.fileTip.hidden = false;
       /* 签语预览：这张卡的帖号与签语（与播放端同一推导） */
-      var fortune = C.fortuneOf(code);
+      var fortune = C.fortuneOf(code, state.occasion);
       els.fortunePrev.hidden = false;
       els.fortunePrev.textContent = '';
       var noEl = document.createElement('b');
@@ -1555,6 +1557,7 @@
         fetchText('js/config.js'),
         fetchText('js/effects.js'),
         fetchText('js/themes.js'),
+        fetchText('js/tune.js'),
         fetchText('js/player.js')
       ]).then(function (res) {
         var html = res[0];
@@ -1565,13 +1568,14 @@
         html = html.replace('<script src="js/config.js"></script>', '<script>\n' + res[2] + '\n</script>');
         html = html.replace('<script src="js/effects.js"></script>', '<script>\n' + res[3] + '\n</script>');
         html = html.replace('<script src="js/themes.js"></script>', '<script>\n' + res[4] + '\n</script>');
-        html = html.replace('<script src="js/player.js"></script>', boot + '<script>\n' + res[5] + '\n</script>');
+        html = html.replace('<script src="js/tune.js"></script>', '<script>\n' + res[5] + '\n</script>');
+        html = html.replace('<script src="js/player.js"></script>', boot + '<script>\n' + res[6] + '\n</script>');
         if (html.indexOf('__HANABI_EMBED__') < 0) throw new Error('template mismatch');
 
         var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = '花火贺卡·给' + (state.to || '你') + '.html';
+        a.download = '贺卡·给' + (state.to || '你') + '.html';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1673,7 +1677,7 @@
       }
       sheet.innerHTML =
         '<div class="ps-page">' +
-          '<div class="ps-mark">HANABI · 花火贺卡</div>' +
+          '<div class="ps-mark">贺卡</div>' +
           '<div class="ps-title">' + C.escapeHtml(state.title) + '</div>' +
           '<div class="ps-to">致 ' + C.escapeHtml(state.to) + '</div>' +
           qrImg +
@@ -1741,7 +1745,7 @@
   els.shareBtn.addEventListener('click', function () {
     sendCode(false).then(function (code) {
       var link = C.buildCardURLCode(code);
-      var fortune = C.fortuneOf(code);
+      var fortune = C.fortuneOf(code, state.occasion);
       var th = TH.get(state.theme);
       var bg = state.bg || th.vars['--bg-0'] || '#faf9f4';
       var accent = state.accent || th.vars['--accent'] || '#5f7d72';
@@ -1771,7 +1775,7 @@
         g.fillStyle = accent;
         g.font = '600 19px ' + MONO;
         if ('letterSpacing' in g) g.letterSpacing = '6px';
-        g.fillText('HANABI · 花火贺卡', M, 92);
+        g.fillText('贺卡', M, 92);
         if ('letterSpacing' in g) g.letterSpacing = '0px';
         g.fillRect(M, 112, 50, 4);
         /* 收件人 + 标题 */
@@ -1847,12 +1851,12 @@
         g.fillText('第 ' + fortune.no.slice(3) + ' 签 · ' + fortune.no, tx, fy + 70);
         g.fillStyle = inkFaint;
         g.font = '17px ' + MONO;
-        g.fillText(qrImg ? '扫码打开 · 会动的贺卡' : '由花火贺卡制作', tx, fy + 104);
+        g.fillText(qrImg ? '扫码打开 · 会动的贺卡' : '由贺卡制作', tx, fy + 104);
         cv.toBlob(function (blob) {
           if (!blob) { window.Hanabi.toast('长图生成失败，换个浏览器试试'); return; }
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = '花火贺卡·分享长图.png';
+          a.download = '贺卡·分享长图.png';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -1882,14 +1886,14 @@
       'DTSTAMP:' + fmt(new Date()),
       'DTSTART:' + fmt(start),
       'DTEND:' + fmt(new Date(start.getTime() + 3600000)),
-      'SUMMARY:寄出给「' + state.to + '」的花火贺卡',
+      'SUMMARY:寄出给「' + state.to + '」的贺卡',
       'DESCRIPTION:打开 Hanabi 编辑器，复制链接发给 TA',
       'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
     var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = '花火贺卡·发送提醒.ics';
+    a.download = '贺卡·发送提醒.ics';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
