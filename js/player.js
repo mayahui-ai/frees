@@ -166,8 +166,24 @@
    * 播放须在用户手势之后启动（点按开场即手势，兼容微信/ iOS）。
    * ============================================================ */
   var bgAudio = null;
+  /* 配乐来源：自定义音乐优先；没有则按场景自动合成（可在编辑器关闭） */
+  function tuneEnabled() {
+    return cfg.music === 'off' && cfg.autoMusic === 'on' &&
+           window.Hanabi && window.Hanabi.Tune;
+  }
   function audioStart() {
-    if (PREVIEW || cfg.music === 'off') return;
+    if (PREVIEW) return;
+    /* 没有自定义音乐：按场景自动播放合成配乐 */
+    if (cfg.music === 'off') {
+      if (!tuneEnabled()) return;
+      try {
+        window.Hanabi.Tune.start(cfg.occasion);
+        el.mute.classList.add('show');
+        el.mute.title = '节日配乐 · ' + window.Hanabi.Tune.titleOf(cfg.occasion) + '（点击静音）';
+      } catch (e) { /* 忽略 */ }
+      return;
+    }
+    /* 有自定义音乐：走原来的 Audio 播放 */
     try {
       if (!bgAudio) {
         bgAudio = new Audio(cfg.music);
@@ -210,7 +226,14 @@
     });
   }
   function audioToggle() {
-    if (PREVIEW || cfg.music === 'off') return null;
+    if (PREVIEW) return null;
+    /* 自动合成配乐的静音切换 */
+    if (cfg.music === 'off') {
+      if (!tuneEnabled()) return null;
+      if (!window.Hanabi.Tune.isPlaying()) { audioStart(); return true; }
+      window.Hanabi.Tune.stop();
+      return false;
+    }
     if (!bgAudio) { audioStart(); return true; }
     if (bgAudio.paused) {
       var p = bgAudio.play();
@@ -315,7 +338,7 @@
       metaScheme.setAttribute('content', TH.get(cfg.theme).light === false ? 'dark' : 'light');
     }
     /* 帖号：由配置编码本身推导，同一张卡永远同号（导出文件没有 hash 也一致） */
-    var editionText = '花火贺卡 · ' + C.editionOf(cfgCode);
+    var editionText = '贺卡 · ' + C.editionOf(cfgCode);
     el.edition.textContent = editionText;
     if (el.openEdition) el.openEdition.textContent = editionText;
   }
@@ -1711,7 +1734,7 @@
     if (el.oracle) el.oracle.classList.add('show');
   }
   function revealFortune() {
-    var f = C.fortuneOf(cfgCode);
+    var f = C.fortuneOf(cfgCode, cfg.occasion);
     el.fortune.textContent = '';
     var no = document.createElement('b');
     no.textContent = f.no;
