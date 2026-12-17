@@ -21,6 +21,7 @@
     effect: 'snow',                         // 粒子效果（默认飘雪）
     font: 'song',                           // 卡面字体 kai / song / hei
     music: 'off',                           // 背景音乐：'off' 或 data:audio 音频（用户上传）
+    autoMusic: 'on',                        // 节日配乐：未上传音乐时按场景自动播放合成旋律
     voice: 'off',                           // 语音祝福：'off' 或 data:audio（编辑器现场录制）
     photo: '',                              // 照片：''=无，或压缩后的 data:image（旧链接兼容，新卡走 photos）
     photos: [],                             // 照片（最多 6 张）：data:image 数组
@@ -487,7 +488,7 @@
     if (Object.prototype.hasOwnProperty.call(ORACLES, raw.oracle)) cfg.oracle = raw.oracle;
     if (Object.prototype.hasOwnProperty.call(GATES, raw.gate)) cfg.gate = raw.gate;
     /* 布尔型开关：只认 'on' / 'off' 两个值 */
-    ['shake', 'shine', 'doodle', 'spectrum', 'trail', 'photoScratch', 'photoCompare'].forEach(function (k) {
+    ['shake', 'shine', 'doodle', 'spectrum', 'trail', 'photoScratch', 'photoCompare', 'autoMusic'].forEach(function (k) {
       if (raw[k] === 'on' || raw[k] === 'off') cfg[k] = raw[k];
     });
     /* 照片滤镜：''=原色，其余只认注册过的两档 */
@@ -659,16 +660,41 @@
     '一切来得及', '慢慢变好', '值得被爱', '被世界温柔', '幸运正爆棚',
     '日日是好日', '所遇皆良善', '心想事就成', '温暖常相伴', '好运正当时'
   ];
-  /* 返回 { no: 'NO.xxxx', text: '签语' }；同一链接永远同一句 */
-  function fortuneOf(code) {
+  /* 场景专属签语：按场景抽对应的签；没配的场景回落到通用签语库 */
+  var FORTUNES_BY_OCCASION = {
+    birthday:  ['岁岁欢愉', '生辰吉乐', '所愿皆得', '长命百岁', '今天你最大', '年年有今日'],
+    christmas: ['平安喜乐', '铃儿响叮当', '雪夜有暖灯', '所念皆平安', '圣诞快乐', '好运随雪来'],
+    newyear:   ['新春大吉', '步步高升', '岁岁平安', '开门见喜', '万事胜意', '福气满满'],
+    yuanxiao:  ['团圆美满', '灯火可亲', '好事连连', '月圆人圆', '甜甜蜜蜜', '阖家安康'],
+    dragonboat:['端午安康', '诸事顺遂', '百毒不侵', '清风常在', '平安顺意', '好运连连'],
+    children:  ['童心未泯', '快乐长大', '无忧无虑', '永远可爱', '梦想成真', '天天开心'],
+    move:      ['乔迁大吉', '新居纳福', '门庭若市', '家宅兴旺', '紫气东来', '安居乐业'],
+    graduation:['前程似锦', '鹏程万里', '未来可期', '顶峰相见', '一路繁花', '得偿所愿'],
+    exam:      ['金榜题名', '旗开得胜', '超常发挥', '考神附体', '必得高分', '稳操胜券'],
+    love:      ['心上是你', '满眼皆你', '所爱皆得', '长长久久', '双向奔赴', '余生是你'],
+    qixi:      ['鹊桥相会', '星河为证', '情深意长', '朝夕相伴', '有情人成眷属', '爱有回响'],
+    midautumn: ['月圆人安', '花好月圆', '千里共月', '思念有归处', '阖家团圆', '岁岁平安'],
+    thanks:    ['感恩有你', '温暖常在', '情谊长存', '不负相遇', '铭记于心', '因你而暖'],
+    teacher:   ['师恩难忘', '桃李满天下', '春风化雨', '感念师恩', '一生受益', '敬爱的老师'],
+    mothers:   ['妈妈辛苦了', '健康长寿', '愿您安好', '爱您如初', '岁月慢些', '福暖四季'],
+    fathers:   ['爸爸辛苦了', '如山安稳', '愿您安康', '爱在心间', '福寿绵长', '一切都好'],
+    sorry:     ['冰释前嫌', '和好如初', '心有灵犀', '愿你释怀', '重新来过', '我在这里'],
+    comfort:   ['会好起来的', '你很坚强', '风雨会停', '我在你身边', '慢慢来', '阳光总在风雨后'],
+    universal: ['心想事成', '万事胜意', '一切顺利', '美好发生', '如愿以偿', '好运常伴']
+  };
+
+  /* 返回 { no: 'NO.xxxx', text: '签语' }；同一链接永远同一句。
+   * 传入 occasion 时优先抽该场景的专属签语。 */
+  function fortuneOf(code, occasion) {
     var n = 0;
     var s = String(code || '');
     for (var i = 0; i < s.length; i++) {
       n = (n * 31 + s.charCodeAt(i)) % 9973;
     }
+    var pool = (occasion && FORTUNES_BY_OCCASION[occasion]) || FORTUNES;
     return {
       no: editionOf(code),
-      text: FORTUNES[n % FORTUNES.length]
+      text: pool[n % pool.length]
     };
   }
 
@@ -762,7 +788,7 @@
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' + pageBg + '" style="background:' + pageBg + ';">' +
       '<tr><td align="center" style="padding:40px 12px;">' +
       '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:' + panelBg + ';border:1px solid rgba(35,37,32,.1);border-radius:14px;">' +
-      '<tr><td style="padding:40px 44px 8px;font-family:' + mono + ';font-size:10px;letter-spacing:5px;color:' + faint + ';">HANABI · 花火贺卡</td></tr>' +
+      '<tr><td style="padding:40px 44px 8px;font-family:' + mono + ';font-size:10px;letter-spacing:5px;color:' + faint + ';">贺卡</td></tr>' +
       '<tr><td style="padding:10px 44px 0;font-family:' + serif + ';font-size:14px;letter-spacing:6px;color:' + soft + ';">致 ' + escapeHtml(cfg.to) + '</td></tr>' +
       '<tr><td style="padding:16px 44px 6px;font-family:' + serif + ';font-size:29px;font-weight:600;letter-spacing:5px;color:' + ink + ';">' + escapeHtml(cfg.title) + '</td></tr>' +
       '<tr><td style="padding:6px 44px 22px;"><table role="presentation" width="56" cellpadding="0" cellspacing="0"><tr>' +
@@ -778,7 +804,7 @@
       '</tr></table></td></tr>' +
       (btn ? '<tr><td align="center" style="padding:30px 44px 8px;">' + btn + '</td></tr>' : '') +
       '<tr><td style="padding:24px 44px 36px;font-family:' + mono + ';font-size:9px;letter-spacing:3px;color:' + faint + ';">' +
-      edition + ' · ' + fortuneOf(code).text + ' · 由 <a href="' + cardLink.replace(/#.*$/, '') + '" style="color:' + faint + ';text-decoration:underline;">花火贺卡</a> 制作</td></tr>' +
+      edition + ' · ' + fortuneOf(code, cfg.occasion).text + ' · 由 <a href="' + cardLink.replace(/#.*$/, '') + '" style="color:' + faint + ';text-decoration:underline;">贺卡</a> 制作</td></tr>' +
       '</table></td></tr></table>';
   }
 
