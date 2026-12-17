@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="花火贺卡：为想念的人，做一张清爽的小贺卡。纯前端、无后端，链接即贺卡。">
+  <meta property="og:title" content="花火贺卡 · 为想念的人做一张清爽的小贺卡">
+  <meta property="og:description" content="信封开启、标题逐字亮起、祝福缓缓浮现——照片、语音、手写签名都能放进卡里。纯前端 · 无后端 · 零依赖，链接即贺卡。">
+  <meta property="og:image" content="https://hanabi-sigma.vercel.app/assets/share.jpg">
+  <meta property="og:url" content="https://hanabi-sigma.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="花火贺卡 · 为想念的人做一张清爽的小贺卡">
+  <meta name="twitter:image" content="https://hanabi-sigma.vercel.app/assets/share.jpg">
+  <title>花火贺卡 · 制作你的祝福</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23d8b46a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23191408' font-family='serif' font-weight='700'%3E%E8%8A%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="editor-page">
+  <!-- 背景层：纸白底 + 极淡噪点 -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- 左侧竖排字标（宽屏显示） -->
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-brand">花火贺卡</span>
+    <span class="rail-meta">HANABI — EST. 2026</span>
+  </aside>
+
+  <div class="page">
+    <header class="site-head">
+      <div class="brand">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 12 L12 3.5 M12 12 L18.2 6.8 M12 12 L20.5 12 M12 12 L18.2 17.2 M12 12 L12 20.5 M12 12 L5.8 17.2 M12 12 L3.5 12 M12 12 L5.8 6.8"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" pathLength="100"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+            </svg>
+          </span>
+          <h1>花火贺卡</h1>
+        </div>
+        <p>为想念的人，做一张清爽的小贺卡</p>
+      </div>
+      <nav class="head-actions">
+        <button class="btn btn-text" id="clearBtn" type="button" title="清空所有内容，从头开始">清空重填</button>
+        <button class="btn btn-text" id="luckyBtn" type="button" title="随机换一套场景与样式">来点手气</button>
+        <a class="btn btn-text" href="gallery.html" title="看看别人做的卡">灵感集市</a>
+        <a class="btn btn-text" href="https://github.com/FANG050829/Hanabi" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="editor-main">
+      <!-- 导航栏：每个页签一个功能 -->
+      <nav class="tabs" id="tabs" role="tablist" aria-label="制作步骤">
+        <button class="tab p-active" data-tab="tpl" role="tab" aria-selected="true"><i class="tab-no">01</i>灵感</button>
+        <button class="tab" data-tab="write" role="tab" aria-selected="false"><i class="tab-no">02</i>内容</button>
+        <button class="tab" data-tab="style" role="tab" aria-selected="false"><i class="tab-no">03</i>样式</button>
+        <button class="tab" data-tab="letter" role="tab" aria-selected="false"><i class="tab-no">04</i>信笺</button>
+        <button class="tab" data-tab="send" role="tab" aria-selected="false"><i class="tab-no">05</i>寄出</button>
+      </nav>
+
+      <div class="editor-cols">
+        <div class="tab-panes">
+          <!-- 01 灵感：一键套用成品 -->
+          <section class="pane p-active" data-pane="tpl" aria-label="灵感模板">
+            <div class="pane-head">
+              <h3>灵感样式</h3>
+              <p>十二套成品一键套用，套用后到「内容」「样式」页微调</p>
+            </div>
+            <div class="tpl-grid" id="templateStrip"></div>
+          </section>
+
+          <!-- 02 内容：写给谁、写什么 -->
+          <section class="pane" data-pane="write" aria-label="内容编辑">
+            <div class="pane-head">
+              <h3>内容</h3>
+              <p>祝福语的每一个字，都替你送达到位</p>
+            </div>
+            <div class="field">
+              <label for="fTo">送谁</label>
+              <input type="text" id="fTo" maxlength="16" placeholder="亲爱的朋友" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fTitle">卡面标题</label>
+              <input type="text" id="fTitle" maxlength="24" placeholder="生日快乐" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fMessage">想说的话 <span class="count" id="msgCount">0/500</span></label>
+              <textarea id="fMessage" maxlength="500" rows="4" placeholder="写下你的祝福，支持换行"></textarea>
+            </div>
+            <div class="msg-tools">
+              <button class="btn btn-text btn-sm" id="blessBtn" type="button" title="从本地灵感库组合一句祝福">帮你起两句</button>
+              <button class="btn btn-text btn-sm" id="poemBtn" type="button" title="藏头诗：四句藏一个现成的吉祥话">藏头诗</button>
+              <button class="btn btn-text btn-sm" id="pageBreakBtn" type="button" title="在光标处插入分页符，收卡人轻触翻页">插入分页</button>
+              <span class="tip-inline">单独一行「---」= 翻页</span>
+            </div>
+            <div class="chip-group" id="poemRow" role="group" aria-label="选一句藏头诗" hidden></div>
+            <!-- 引用式回礼：从「回 TA 一张」进来时，把原卡标题带回来当引言 -->
+            <div class="quote-bar" id="quoteBar" hidden>
+              <span class="quote-text" id="quoteText"></span>
+              <span class="quote-actions">
+                <button class="btn btn-text btn-sm" id="quoteApply" type="button" title="把原卡标题写进祝福开头，作为回礼的引言">引用进正文</button>
+                <button class="btn btn-text btn-sm" id="quoteDrop" type="button" title="不再显示这条引用">不用了</button>
+              </span>
+            </div>
+            <div class="field">
+              <label for="fFrom">署名</label>
+              <input type="text" id="fFrom" maxlength="16" placeholder="惦记你的人" autocomplete="off">
+            </div>
+
+            <div class="sub-label">照片 <span class="sub-tip">可选，最多 6 张，轻触缩略图移除</span></div>
+            <div class="music-block">
+              <input type="file" id="photoFile" accept="image/*" multiple hidden>
+              <button class="btn btn-ghost btn-sm" id="photoUp" type="button">添加照片</button>
+              <button class="btn btn-ghost btn-sm" id="photoTint" type="button" hidden title="从第一张照片提取颜色，套给强调色与背景色">照片取色</button>
+              <button class="btn btn-ghost btn-sm" id="photoDel" type="button" hidden>清空</button>
+              <span class="music-meta" id="photoMeta">不放照片，纯净文字</span>
+            </div>
+            <div class="photo-strip" id="photoStrip" hidden></div>
+            <div class="switch-list photo-opts" id="photoOpts" hidden>
+              <label class="sw-row"><span class="sw-text">照片刮刮乐 <span class="sw-tip">拍立得先盖银膜，刮开才见照片</span></span><input type="checkbox" id="swPhotoScratch"><span class="slider"></span></label>
+              <label class="sw-row"><span class="sw-text">双图对比 <span class="sw-tip">前两张照片做成左右擦开的前后对比</span></span><input type="checkbox" id="swPhotoCompare"><span class="slider"></span></label>
+            </div>
+            <div class="photo-fx-row" id="photoFxRow" hidden>
+              <span class="photo-fx-label">照片滤镜</span>
+              <div class="chip-group" id="photoFxGroup" role="radiogroup" aria-label="照片滤镜"></div>
+            </div>
+
+            <div class="sub-label">语音祝福 <span class="sub-tip">可选，录一段想说的话，点开贺卡即播</span></div>
+            <div class="music-block">
+              <button class="btn btn-ghost btn-sm btn-rec" id="recBtn" type="button">按下录音</button>
+              <button class="btn btn-ghost btn-sm" id="voicePrev" type="button" hidden>试听</button>
+              <button class="btn btn-ghost btn-sm" id="voiceDel" type="button" hidden>移除</button>
+              <span class="rec-time" id="recTime"></span>
+              <span class="music-meta" id="voiceMeta">不录则无声；最长 60 秒</span>
+            </div>
+
+            <div class="sub-label">手写署名 <span class="sub-tip">可选，收卡人会看到笔迹一笔一划写出来</span></div>
+            <div class="signpad" id="signpad">
+              <canvas id="signPadCanvas" aria-label="手写署名手写板"></canvas>
+              <span class="signpad-hint">在这里写下你的名字</span>
+            </div>
+            <div class="signpad-tools">
+              <button class="btn btn-ghost btn-sm" id="signClear" type="button">重写</button>
+              <span class="music-meta" id="signMeta">不写则用文字署名</span>
+            </div>
+
+            <div class="sub-label">时节 <span class="sub-tip">自动带入应景文案，改过的不会被动</span></div>
+            <div class="chip-group" id="occasionGroup" role="radiogroup" aria-label="场景"></div>
+          </section>
+
+          <!-- 03 样式：主题、粒子、字体、颜色、彩蛋 -->
+          <section class="pane" data-pane="style" aria-label="样式设置">
+            <div class="pane-head">
+              <h3>样式</h3>
+              <p>主题一眼可辨，细节全部可调</p>
+            </div>
+            <div class="sub-label">版式 <span class="sub-tip">电脑横屏版式在手机上打开会自动变回竖屏</span></div>
+            <div class="chip-group" id="layoutGroup" role="radiogroup" aria-label="版式"></div>
+            <div class="sub-label">主题</div>
+            <div class="theme-group" id="themeGroup" role="radiogroup" aria-label="主题"></div>
+            <div class="sub-label">粒子效果</div>
+            <div class="chip-group" id="effectGroup" role="radiogroup" aria-label="粒子效果"></div>
+            <div class="sub-label">粒子密度</div>
+            <div class="slider-row">
+              <input type="range" id="fDensity" min="20" max="200" step="10" value="100" aria-label="粒子密度">
+              <span class="slider-val" id="densityVal">1.0×</span>
+            </div>
+            <div class="sub-label">卡面字体</div>
+            <div class="chip-group" id="fontGroup" role="radiogroup" aria-label="字体"></div>
+            <div class="sub-label">强调色 <span class="sub-tip">点睛装饰的颜色，选"自动"跟随主题</span></div>
+            <div class="swatch-row" id="accentRow">
+              <input type="color" id="accentCustom" class="sw-custom" value="#5f7d72" title="自定义颜色">
+            </div>
+            <div class="sub-label">背景色 <span class="sub-tip">贺卡底色，自动生成深浅层次</span></div>
+            <div class="swatch-row" id="bgRow">
+              <input type="color" id="bgCustom" class="sw-custom" value="#f8f7f3" title="自定义颜色">
+            </div>
+            <div class="sub-label rule">彩蛋效果 <span class="sub-tip">收卡人打开时触发，全部可关闭</span></div>
+            <div class="chip-group" id="prankGroup" role="radiogroup" aria-label="彩蛋效果"></div>
+            <div class="sub-label rule">开场方式 <span class="sub-tip">把"打开这张卡"变成一个动作</span></div>
+            <div class="chip-group" id="openingGroup" role="radiogroup" aria-label="开场方式"></div>
+            <div class="sub-label">收尾互动 <span class="sub-tip">结尾让 TA 摇一下的那件小物</span></div>
+            <div class="chip-group" id="oracleGroup" role="radiogroup" aria-label="收尾互动"></div>
+            <div class="sub-label rule">细节开关</div>
+            <div class="switch-list" id="fxSwitchList">
+              <label class="sw-row"><span class="sw-text">触点粒子拖尾</span><input type="checkbox" id="swTrail"><span class="slider"></span></label>
+              <label class="sw-row"><span class="sw-text">标题流光烫金</span><input type="checkbox" id="swShine"><span class="slider"></span></label>
+              <label class="sw-row"><span class="sw-text">简笔涂鸦 <span class="sw-tip">标题上方一笔笔画出来</span></span><input type="checkbox" id="swDoodle"><span class="slider"></span></label>
+              <label class="sw-row"><span class="sw-text">随音乐律动 <span class="sw-tip">有音乐时底部频谱条</span></span><input type="checkbox" id="swSpectrum"><span class="slider"></span></label>
+              <label class="sw-row"><span class="sw-text">摇一摇彩带 <span class="sw-tip">收卡人摇手机触发，会请求传感器权限</span></span><input type="checkbox" id="swShake"><span class="slider"></span></label>
+            </div>
+            <div class="sub-label rule">背景音乐 <span class="sub-tip">可选，用你自己的歌；页面本身无声</span></div>
+            <div class="music-block">
+              <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" hidden>
+              <button class="btn btn-ghost btn-sm" id="musicUp" type="button">上传音乐</button>
+              <button class="btn btn-ghost btn-sm" id="musicPrev" type="button" hidden>试听</button>
+              <button class="btn btn-ghost btn-sm" id="musicDel" type="button" hidden>移除</button>
+              <span class="music-meta" id="musicMeta">不选则无声开场</span>
+            </div>
+            <p class="tip" id="musicTip" hidden></p>
+          </section>
+
+          <!-- 04 信笺：上传自己的 HTML -->
+          <section class="pane" data-pane="letter" aria-label="自定义信笺">
+            <div class="pane-head">
+              <h3>信笺</h3>
+              <p>用你自己的网页当贺卡，占位符自动替换</p>
+            </div>
+            <div class="music-block">
+              <input type="file" id="customFile" accept=".html,.htm,text/html" hidden>
+              <button class="btn btn-ghost btn-sm" id="customUp" type="button">上传 HTML 信笺</button>
+              <button class="btn btn-ghost btn-sm" id="customPrev" type="button" hidden>开新窗预览</button>
+              <button class="btn btn-ghost btn-sm" id="customDel" type="button" hidden>移除</button>
+              <span class="music-meta" id="customMeta">未上传 · 使用内置贺卡版式</span>
+            </div>
+            <p class="tip" id="customTipText">
+              信笺里写 <b>{{收件人}}</b> <b>{{标题}}</b> <b>{{祝福语}}</b> <b>{{署名}}</b>，寄出时自动替换成「内容」页填写的文字；不写占位符则原样寄出。预览窗即时呈现你的信笺。
+            </p>
+            <p class="tip" id="customLinkTip" hidden>
+              这份信笺超过了链接的承载上限（260KB），「贺卡链接」暂不可用；请到「寄出」页用「贺卡文件」或「祝福邮件」，内容一分不少。
+            </p>
+
+            <!-- 占位符示意：没上传信笺时，这页也有东西可看、可对照 -->
+            <div class="letter-demo" aria-hidden="true">
+              <span class="ld-tag">占位符 · 寄出时自动替换</span>
+              <div class="ld-paper">
+                <span class="ld-token">{{收件人}}</span>
+                <span class="ld-title">{{标题}}</span>
+                <span class="ld-token">{{祝福语}}</span>
+                <span class="ld-lines"><i></i><i></i><i></i></span>
+                <span class="ld-token">{{署名}}</span>
+              </div>
+              <span class="ld-note">在你自己的网页里写这几个标记，其余样式原样保留</span>
+            </div>
+          </section>
+
+          <!-- 05 寄出：七种方式 -->
+          <section class="pane" data-pane="send" aria-label="寄出">
+            <div class="pane-head">
+              <h3>寄出</h3>
+              <p>挑一种方式送给 TA</p>
+            </div>
+
+            <div class="sub-label">寄出保护 <span class="sub-tip">可选：给这张卡加一道锁或一个开启时间</span></div>
+            <div class="field">
+              <label for="fPass">密语解锁 <span class="count" id="passState">未设置</span></label>
+              <input type="text" id="fPass" maxlength="32" placeholder="留空不加密；设了密语，对方要答对才能打开" autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="fUnlock">定时开启 <span class="count" id="unlockState">不限时</span></label>
+              <input type="datetime-local" id="fUnlock">
+            </div>
+            <div class="sub-label">开启门槛 <span class="sub-tip">正式内容前加一道轻交互，跟密语、定时可叠加</span></div>
+            <div class="chip-group" id="gateGroup" role="radiogroup" aria-label="开启门槛"></div>
+            <!-- 描红解锁的录制板：写下 TA 的名字，收卡人照着描 -->
+            <div class="trace-rec" id="traceRec" hidden>
+              <div class="signpad" id="tracepad">
+                <canvas id="tracePadCanvas" aria-label="写下 TA 的名字，收卡人将照着描红"></canvas>
+                <span class="signpad-hint" id="traceHint">在这里写下 TA 的名字</span>
+              </div>
+              <div class="signpad-tools">
+                <button class="btn btn-ghost btn-sm" id="traceClear" type="button">重写</button>
+                <span class="music-meta" id="traceMeta">收卡人要照着这笔迹描出来才能开门</span>
+              </div>
+            </div>
+            <p class="tip" id="guardTip">密语只在双方浏览器里加解密，不上传服务器；设了定时，到点前对方只看到倒计时。</p>
+            <div class="send-grid">
+              <div class="send-item">
+                <div class="send-name">贺卡链接</div>
+                <div class="send-desc">生成一条网址，微信/QQ 点开即播</div>
+                <button class="btn btn-primary btn-sm" id="genBtn" type="button">生成链接</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">贺卡文件</div>
+                <div class="send-desc">独立 .html，自带音乐与信笺，离线可播</div>
+                <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">导出文件</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">祝福邮件</div>
+                <div class="send-desc">排好版的网页邮件，复制后粘贴进邮箱正文</div>
+                <button class="btn btn-ghost btn-sm" id="mailCopyBtn" type="button">复制邮件</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">邮件应用</div>
+                <div class="send-desc">填 TA 的邮箱，唤起你自己的邮件应用</div>
+                <input type="text" id="mailTo" placeholder="TA 的邮箱（可留空）" autocomplete="off">
+                <button class="btn btn-ghost btn-sm" id="mailBtn" type="button">写邮件</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">短信</div>
+                <div class="send-desc">填 TA 的手机号，唤起短信应用（链接较长时慎用）</div>
+                <input type="text" id="smsTo" placeholder="TA 的手机号（可留空）" autocomplete="off" inputmode="tel">
+                <button class="btn btn-ghost btn-sm" id="smsBtn" type="button">写短信</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">实体贺卡</div>
+                <div class="send-desc">排好版的对折卡面，打印机打出来寄给 TA</div>
+                <button class="btn btn-ghost btn-sm" id="printBtn" type="button">打印卡面</button>
+              </div>
+              <div class="send-item">
+                <div class="send-name">分享长图</div>
+                <div class="send-desc">卡面、祝福与二维码合成一张图，发朋友圈/群聊</div>
+                <button class="btn btn-ghost btn-sm" id="shareBtn" type="button">生成长图</button>
+              </div>
+            </div>
+
+            <div class="link-box" id="linkBox" hidden>
+              <input type="text" id="linkInput" readonly aria-label="贺卡链接">
+              <button class="btn btn-ghost" id="copyBtn" type="button">复制</button>
+            </div>
+            <p class="fortune-link" id="fortunePrev" hidden></p>
+            <p class="tip" id="stripTip" hidden></p>
+            <p class="tip" id="fileTip" hidden>
+              当前是本地文件预览：file:// 链接无法分享给别人，先按 README 部署到 Vercel，再复制链接发给 TA。
+            </p>
+            <p class="tip">
+              <button class="btn btn-text btn-sm" id="icsBtn" type="button">下载发送提醒 (.ics)</button>
+              明天这个时间，提醒你把链接寄出去。
+            </p>
+
+            <div class="sub-label mail-preview-label">网页祝福邮件 · 预览</div>
+            <iframe id="mailPreview" title="祝福邮件预览" src="about:blank"></iframe>
+          </section>
+        </div>
+
+        <!-- 右：手机壳实时预览（常驻） -->
+        <aside class="preview-col" id="previewCol" aria-label="实时预览">
+          <div class="preview-bar">
+            <button class="btn btn-ghost btn-sm" id="replayPrevBtn" type="button">↻ 重播</button>
+            <button class="btn btn-ghost btn-sm" id="popOutBtn" type="button">新窗打开</button>
+            <span class="preview-cap-inline" id="previewCap">375 × 740 · 即时同步</span>
+          </div>
+          <div class="phone" id="phone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <iframe id="preview" title="贺卡实时预览" src="about:blank"></iframe>
+          </div>
+          <p class="preview-cap">预览与实际效果一致 · 彩蛋会在预览里同步触发</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <span>纯前端 · 无后端 · 配置保存在链接本身</span>
+      <span class="foot-dot">·</span>
+      <span>MIT License</span>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/editor.js"></script>
+
+  <!-- 实体贺卡打印排面：只在打印时显示 -->
+  <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+</body>
+</html>
