@@ -13,7 +13,7 @@
   var DEFAULTS = {
     to: '亲爱的朋友',                       // 收件人
     title: '生日快乐',                      // 卡面标题
-    message: '新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。', // 祝福语，支持换行；单独一行「---」表示分页
+    message: '又到了属于你的这一天。\n时间在你身上留下的，都是好看的样子。\n---\n新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。\n生日快乐。', // 祝福语，支持换行；单独一行「---」表示分页
     from: '惦记你的人',                     // 署名
     occasion: 'birthday',                   // 场景
     layout: 'portrait',                     // 版式：portrait 手机竖屏 / scroll 横卷 / folding 屏风
@@ -44,7 +44,8 @@
     photoScratch: 'off',                    // 照片刮刮乐：拍立得先盖涂层，刮开才见
     photoCompare: 'off',                    // 双图对比：前两张照片做成左右擦除对比
     trace: null,                            // 描红门槛笔迹：{ strokes:[...] }，制作者写下 TA 的名字
-    replyTitle: ''                          // 回礼引用：原卡标题，编辑器据此生成引言（播放端不展示）
+    replyTitle: '',                         // 回礼引用：原卡标题，编辑器据此生成引言（播放端不展示）
+    notes: []                               // 心意清单：最多 6 条短句，卡面逐条浮现的小卡片；默认空，旧卡不受影响
   };
 
   /* ---------- 场景预设：切换场景时，未手动编辑过的文案会跟随预设 ---------- */
@@ -53,133 +54,152 @@
       label: '生日',
       preset: {
         title: '生日快乐',
-        message: '新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。'
+        message: "又到了属于你的这一天。\n时间在你身上留下的，都是好看的样子。\n---\n新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。\n生日快乐。",
+        notes: ["愿你想要的都拥有", "愿你不慌也不忙", "愿这一岁被世界温柔相待", "愿你笑里全是坦荡"]
       }
     },
     newyear: {
       label: '新春',
       preset: {
         title: '新春快乐',
-        message: '爆竹声里辞旧岁，\n愿你新的一年：\n日日是好日，事事顺心意。'
+        message: "爆竹声里辞旧岁，\n又是一年好光景。\n---\n愿你新的一年：\n日日是好日，事事顺心意。\n新春快乐。",
+        notes: ["愿你岁岁平安", "愿好事连连", "愿钱包鼓鼓", "愿家人常伴左右"]
       }
     },
     midautumn: {
       label: '中秋',
       preset: {
         title: '月圆人安',
-        message: '月亮慢慢变圆，事情慢慢变好。\n今晚的月色真美，\n记得抬头看看。'
+        message: "月亮慢慢变圆，事情慢慢变好。\n今夜的月色，想分你一半。\n---\n愿月光所至，皆是团圆。\n记得抬头看看。",
+        notes: ["愿人长久共婵娟", "愿你身边的人都在", "愿漂泊的人早团圆", "愿今夜好梦"]
       }
     },
     graduation: {
       label: '毕业',
       preset: {
         title: '前程似锦',
-        message: '夏天结束了，青春没有。\n愿你此去，前程被光照亮，\n回头时，我们都在。'
+        message: "夏天结束了，青春没有。\n那些一起笑过的日子，我都替你收好了。\n---\n愿你此去，前程被光照亮，\n回头时，我们都在。",
+        notes: ["愿你前程似锦", "愿你归来仍少年", "愿友谊不散场", "愿下一站更精彩"]
       }
     },
     love: {
       label: '表白',
       preset: {
         title: '心上是你',
-        message: '想了很久，还是决定告诉你：\n遇见你，\n是我所有好运的开始。'
+        message: "想了很久，还是决定告诉你。\n有些话藏着，不如说给你听。\n---\n遇见你，\n是我所有好运的开始。\n往后的日子，想和你一起。",
+        notes: ["遇见你是我的幸运", "想和你走很久很久", "你是我最想留住的幸运", "余生请多指教"]
       }
     },
     thanks: {
       label: '感谢',
       preset: {
         title: '谢谢你',
-        message: '谢谢你来过我的生活，\n像冬天里的一杯热茶。\n这份心意，记得收好。'
+        message: "有些谢意，一直没说出口。\n今天想认真告诉你。\n---\n谢谢你来过我的生活，\n像冬天里的一杯热茶。\n这份心意，记得收好。",
+        notes: ["谢谢你的好意", "谢谢你一直都在", "有你真好", "愿好运常伴你左右"]
       }
     },
     christmas: {
       label: '圣诞',
       preset: {
         title: '平安喜乐',
-        message: '铃儿响，雪落下来的声音很轻。\n愿你平安喜乐，\n所念的人都在身边。'
+        message: "铃儿响，雪落下来的声音很轻。\n这个冬天，有我就不会冷。\n---\n愿你平安喜乐，\n所念的人都在身边。\n圣诞快乐。",
+        notes: ["愿你平安喜乐", "愿你被温暖包围", "愿雪花带来好运", "愿你所念皆如愿"]
       }
     },
     teacher: {
       label: '教师节',
       preset: {
         title: '师恩难忘',
-        message: '粉笔写下的不止黑板，\n还有我们的一生。\n谢谢您，老师。'
+        message: "粉笔写下的不止黑板，\n还有我们的一生。\n---\n谢谢您，老师。\n愿您桃李满天下，\n岁月待您温柔。",
+        notes: ["老师您辛苦了", "愿您健康常伴", "愿桃李芬芳满园", "师恩难忘铭记一生"]
       }
     },
     qixi: {
       label: '七夕',
       preset: {
         title: '今夜星河',
-        message: '银河再宽，\n也挡不住想见你的人。\n今晚的星星，都是我。'
+        message: "银河再宽，\n也挡不住想见你的人。\n---\n今晚的星星，都是我。\n愿有情人，终成眷属。",
+        notes: ["愿你遇见对的那个TA", "愿相思都有回响", "愿有情人终成眷属", "愿今夜星河作证"]
       }
     },
     move: {
       label: '乔迁',
       preset: {
         title: '乔迁之喜',
-        message: '新居落成，灯火可亲。\n愿新家盛满笑声，\n日子越过越亮堂。'
+        message: "新居落成，灯火可亲。\n从此有了自己的小天地。\n---\n愿新家盛满笑声，\n日子越过越亮堂。",
+        notes: ["乔迁大吉", "愿新家温暖如春", "愿日子越过越红火", "愿笑语常闻满庭"]
       }
     },
     mothers: {
       label: '母亲节',
       preset: {
         title: '妈妈辛苦了',
-        message: '你把最好的都给了我，\n却总说自己不缺什么。\n这一次，换我来疼你。'
+        message: "你把最好的都给了我，\n却总说自己不缺什么。\n---\n这一次，换我来疼你。\n愿你少些操劳，多些欢喜。",
+        notes: ["妈妈我爱你", "愿你永远年轻", "愿你少些辛劳", "愿你健康平安"]
       }
     },
     fathers: {
       label: '父亲节',
       preset: {
         title: '爸爸辛苦了',
-        message: '你的爱不太会说出口，\n都藏在默默做的事里。\n我都懂，也都记得。'
+        message: "你的爱不太会说出口，\n都藏在默默做的事里。\n---\n我都懂，也都记得。\n爸爸，谢谢你撑起这个家。",
+        notes: ["爸爸谢谢你", "愿您身体健康", "愿您少些操心", "您的爱我都懂"]
       }
     },
     yuanxiao: {
       label: '元宵',
       preset: {
         title: '元宵团圆',
-        message: '灯火一亮，年就算过圆了。\n愿你碗里汤圆甜，\n身边人常伴，好梦都圆。'
+        message: "灯火一亮，年就算过圆了。\n一碗汤圆，甜到心里。\n---\n愿你碗里汤圆甜，\n身边人常伴，好梦都圆。",
+        notes: ["愿你团圆美满", "愿好事连连", "愿生活甜甜蜜蜜", "愿灯火可亲人长久"]
       }
     },
     dragonboat: {
       label: '端午',
       preset: {
         title: '端午安康',
-        message: '粽叶包住好日子，\n艾草挂上门楣。\n愿你安康顺遂，诸邪退散。'
+        message: "粽叶包住好日子，\n艾草挂上门楣。\n---\n愿你安康顺遂，\n诸邪退散，百事亨通。",
+        notes: ["端午安康", "愿你百病不侵", "愿你顺遂平安", "愿好运连连"]
       }
     },
     children: {
       label: '儿童节',
       preset: {
         title: '儿童节快乐',
-        message: '愿你永远有孩子的眼睛，\n看什么都新鲜，\n摔倒了也能笑出声。'
+        message: "愿你永远有孩子的眼睛，\n看什么都新鲜，摔倒了也能笑出声。\n---\n今天，就做个快乐的小孩。",
+        notes: ["愿你童心未泯", "愿你快乐无忧", "愿世界待你温柔", "愿你笑口常开"]
       }
     },
     sorry: {
       label: '道歉',
       preset: {
         title: '对不起',
-        message: '那句话说出口我就后悔了。\n对不起，是我的不对。\n愿意的话，我们重新开始。'
+        message: "那句话说出口我就后悔了。\n翻来覆去想了很久。\n---\n对不起，是我的不对。\n愿意的话，我们重新开始。",
+        notes: ["对不起请原谅我", "我真的很在乎你", "愿给你一个拥抱", "愿我们重归于好"]
       }
     },
     comfort: {
       label: '慰问',
       preset: {
         title: '会好起来的',
-        message: '难的日子不会一直难，\n你已经撑了很久，很了不起了。\n我在，随时都在。'
+        message: "难的日子不会一直难。\n你已经撑了很久，很了不起了。\n---\n我在，随时都在。\n慢慢来，一切都会好起来。",
+        notes: ["你已经很棒了", "我一直在", "愿阴霾早日散去", "愿你重拾笑容"]
       }
     },
     exam: {
       label: '考试加油',
       preset: {
         title: '考试加油',
-        message: '你熬过的夜、刷过的题，\n都会在考场上变成底气。\n稳稳地写，我在外面等你。'
+        message: "你熬过的夜、刷过的题，\n都会在考场上变成底气。\n---\n稳稳地写，我在外面等你。\n愿你金榜题名，旗开得胜。",
+        notes: ["愿你金榜题名", "愿你考的全会", "愿你超常发挥", "放平心态你很棒"]
       }
     },
     universal: {
       label: '通用',
       preset: {
         title: '心想事成',
-        message: '把这句祝福放进夜空：\n愿你眼里有星辰，\n心里有暖意，路上有清风。'
+        message: "把这句祝福放进夜空，\n替我说给你听。\n---\n愿你眼里有星辰，\n心里有暖意，路上有清风。",
+        notes: ["愿你心想事成", "愿你眼里有光", "愿你被温柔以待", "愿你前路坦荡"]
       }
     }
   };
@@ -270,67 +290,67 @@
     {
       name: '生辰烟火',
       desc: '素笺 · 烟花',
-      cfg: { occasion: 'birthday', theme: 'aurora', effect: 'fireworks', font: 'kai', title: '生日快乐', message: '新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。' }
+      cfg: { occasion: 'birthday', theme: 'aurora', effect: 'fireworks', font: 'kai', title: '生日快乐', message: "又到属于你的一天。\n愿你被世界温柔相待。\n---\n新的一岁，不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。", notes: ["愿你想要的都拥有", "愿你不慌也不忙", "愿笑里全是坦荡"] }
     },
     {
       name: '月河星子',
       desc: '雾青 · 星空',
-      cfg: { occasion: 'midautumn', theme: 'midnight', effect: 'starfield', font: 'song', title: '月圆人安', message: '月亮慢慢变圆，事情慢慢变好。\n今晚的月色真美，\n记得抬头看看。' }
+      cfg: { occasion: 'midautumn', theme: 'midnight', effect: 'starfield', font: 'song', title: '月圆人安', message: "月亮慢慢变圆，事情慢慢变好。\n---\n今晚的月色真美，\n记得抬头看看。\n愿月光所至皆是团圆。", notes: ["愿人长久共婵娟", "愿身边的人都在", "愿今夜好梦"] }
     },
     {
       name: '平安落雪',
       desc: '雾青 · 飘雪',
-      cfg: { occasion: 'christmas', theme: 'christmas', effect: 'snow', font: 'song', title: '平安喜乐', message: '铃儿响，雪落下来的声音很轻。\n愿你平安喜乐，\n所念的人都在身边。' }
+      cfg: { occasion: 'christmas', theme: 'christmas', effect: 'snow', font: 'song', title: '平安喜乐', message: "铃儿响，雪落得很轻。\n这个冬天有我，不会冷。\n---\n愿你平安喜乐，\n所念的人都在身边。", notes: ["愿你平安喜乐", "愿你被温暖包围", "愿你所念皆如愿"] }
     },
     {
       name: '星落是你',
       desc: '暮沙 · 流星雨',
-      cfg: { occasion: 'love', theme: 'sunset', effect: 'meteor', font: 'kai', title: '心上是你', message: '想了很久，还是决定告诉你：\n遇见你，\n是我所有好运的开始。' }
+      cfg: { occasion: 'love', theme: 'sunset', effect: 'meteor', font: 'kai', title: '心上是你', message: "想了很久，还是告诉你。\n---\n遇见你，\n是我所有好运的开始。\n往后想和你一起。", notes: ["遇见你是我的幸运", "想和你走很久很久", "余生请多指教"] }
     },
     {
       name: '新岁彩带',
       desc: '暮沙 · 彩带',
-      cfg: { occasion: 'newyear', theme: 'sunset', effect: 'confetti', font: 'hei', title: '新春快乐', message: '爆竹声里辞旧岁，\n愿你新的一年：\n日日是好日，事事顺心意。' }
+      cfg: { occasion: 'newyear', theme: 'sunset', effect: 'confetti', font: 'hei', title: '新春快乐', message: "爆竹声里辞旧岁。\n---\n愿你新的一年：\n日日是好日，事事顺心意。\n岁岁皆平安。", notes: ["愿你岁岁平安", "愿好事连连", "愿家人常伴"] }
     },
     {
       name: '樱雨前程',
       desc: '樱贝 · 樱花',
-      cfg: { occasion: 'graduation', theme: 'sakura', effect: 'petals', font: 'song', title: '前程似锦', message: '夏天结束了，青春没有。\n愿你此去，前程被光照亮，\n回头时，我们都在。' }
+      cfg: { occasion: 'graduation', theme: 'sakura', effect: 'petals', font: 'song', title: '前程似锦', message: "夏天结束了，青春没有。\n---\n愿你此去前程似锦，\n回头时，我们都在。", notes: ["愿你前程似锦", "愿归来仍少年", "愿友谊不散场"] }
     },
     {
       name: '灯河祈愿',
       desc: '暮沙 · 天灯',
-      cfg: { occasion: 'universal', theme: 'sunset', effect: 'lantern', font: 'kai', title: '所愿皆成', message: '放一盏天灯到河上去，\n替我说给夜空听：\n你所盼望的，都在路上。' }
+      cfg: { occasion: 'universal', theme: 'sunset', effect: 'lantern', font: 'kai', title: '所愿皆成', message: "放一盏天灯到河上去，\n替我说给夜空听。\n---\n你所盼望的，\n都在路上。", notes: ["愿你心想事成", "愿你眼里有光", "愿你前路坦荡"] }
     },
     {
       name: '横卷星河',
       desc: '夜空 · 星空 · 电脑横屏',
-      cfg: { occasion: 'universal', layout: 'scroll', theme: 'night', effect: 'starfield', font: 'song', title: '今夜星河', message: '把这句祝福放进夜空：\n愿你眼里有星辰，\n心里有暖意，路上有清风。' }
+      cfg: { occasion: 'universal', layout: 'scroll', theme: 'night', effect: 'starfield', font: 'song', title: '今夜星河', message: "把这句祝福放进夜空。\n---\n愿你眼里有星辰，\n心里有暖意，路上有清风。", notes: ["愿你心想事成", "愿你眼里有光", "愿你前路坦荡"] }
     },
     {
       name: '屏风夜帖',
       desc: '墨夜 · 萤火 · 电脑横屏',
-      cfg: { occasion: 'thanks', layout: 'folding', theme: 'ink', effect: 'fireflies', font: 'kai', title: '谢谢你', message: '谢谢你来过我的生活，\n像冬天里的一杯热茶。\n这份心意，记得收好。' }
+      cfg: { occasion: 'thanks', layout: 'folding', theme: 'ink', effect: 'fireflies', font: 'kai', title: '谢谢你', message: "谢谢你来过我的生活，\n像冬天里的一杯热茶。\n---\n这份心意，记得收好。", notes: ["谢谢你的好意", "有你真好", "愿好运常伴"] }
     },
     {
       name: '慈晖满纸',
       desc: '樱贝 · 樱花',
-      cfg: { occasion: 'mothers', theme: 'sakura', effect: 'petals', font: 'kai', title: '妈妈辛苦了', message: '你把最好的都给了我，\n却总说自己不缺什么。\n这一次，换我来疼你。' }
+      cfg: { occasion: 'mothers', theme: 'sakura', effect: 'petals', font: 'kai', title: '妈妈辛苦了', message: "你把最好的都给了我。\n---\n这一次换我来疼你。\n愿你少些操劳，多些欢喜。", notes: ["妈妈我爱你", "愿你永远年轻", "愿你健康平安"] }
     },
     {
       name: '粽叶安康',
       desc: '雾青 · 蒲公英',
-      cfg: { occasion: 'dragonboat', theme: 'midnight', effect: 'dandelion', font: 'song', title: '端午安康', message: '粽叶包住好日子，\n艾草挂上门楣。\n愿你安康顺遂，诸邪退散。' }
+      cfg: { occasion: 'dragonboat', theme: 'midnight', effect: 'dandelion', font: 'song', title: '端午安康', message: "粽叶包住好日子，艾草挂门楣。\n---\n愿你安康顺遂，\n诸邪退散，百事亨通。", notes: ["端午安康", "愿你顺遂平安", "愿好运连连"] }
     },
     {
       name: '金榜题名',
       desc: '特刊 · 星空',
-      cfg: { occasion: 'exam', theme: 'paper', effect: 'starfield', font: 'song', title: '考试加油', message: '你熬过的夜、刷过的题，\n都会在考场上变成底气。\n稳稳地写，我在外面等你。' }
+      cfg: { occasion: 'exam', theme: 'paper', effect: 'starfield', font: 'song', title: '考试加油', message: "你熬过的夜、刷过的题，\n都会变成底气。\n---\n稳稳地写，我在外面等你。\n愿你旗开得胜。", notes: ["愿你金榜题名", "愿你考的全会", "愿你超常发挥"] }
     }
   ];
 
   /* ---------- 字段长度限制 ---------- */
-  var LIMITS = { to: 16, title: 24, from: 16, message: 500, replyTitle: 24 };
+  var LIMITS = { to: 16, title: 24, from: 16, message: 500, replyTitle: 24, notesCount: 6, note: 40 };
 
   /* 音乐限制：
    * MUSIC_MAX_CHARS  —— 单条音乐 dataURI 的最大字符数（约 6MB 二进制）
@@ -420,6 +440,15 @@
     var title = cleanStr(raw.title, LIMITS.title);   if (title) cfg.title = title;
     var from = cleanStr(raw.from, LIMITS.from);      if (from) cfg.from = from;
     var message = cleanStr(raw.message, LIMITS.message, true); if (message) cfg.message = message;
+    /* 心意清单：最多 6 条短句，逐条清洗、去空；默认空数组，旧卡自然不显示 */
+    if (Array.isArray(raw.notes)) {
+      var notes = [], seen = {};
+      for (var ni = 0; ni < raw.notes.length && notes.length < LIMITS.notesCount; ni++) {
+        var nt = cleanStr(raw.notes[ni], LIMITS.note, false);
+        if (nt && !seen[nt]) { seen[nt] = 1; notes.push(nt); }
+      }
+      cfg.notes = notes;
+    }
     /* 回礼引用：只带原卡标题，编辑器用来生成引言，播放端不展示 */
     var replyTitle = cleanStr(raw.replyTitle, LIMITS.replyTitle); if (replyTitle) cfg.replyTitle = replyTitle;
 
