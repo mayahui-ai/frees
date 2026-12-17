@@ -13,6 +13,7 @@
   function $(id) { return document.getElementById(id); }
   var els = {
     to: $('fTo'), title: $('fTitle'), message: $('fMessage'), from: $('fFrom'),
+    notes: $('fNotes'),
     msgCount: $('msgCount'),
     blessBtn: $('blessBtn'),
     pageBreakBtn: $('pageBreakBtn'),
@@ -124,8 +125,8 @@
   var state = preloaded ? C.fromHash(location.hash)
     : (restored ? C.sanitize(draft) : C.defaults());
   var dirty = (preloaded || restored)
-    ? { to: true, title: true, message: true, from: true }
-    : { to: false, title: false, message: false, from: false };
+    ? { to: true, title: true, message: true, from: true, notes: true }
+    : { to: false, title: false, message: false, from: false, notes: false };
   var previewReady = false;
   var syncTimer = null;
 
@@ -134,6 +135,9 @@
   els.title.value = state.title;
   els.message.value = state.message;
   els.from.value = state.from;
+  function notesToText(arr) { return (Array.isArray(arr) ? arr : []).join('\n'); }
+  function fillNotes() { if (els.notes) els.notes.value = notesToText(state.notes); }
+  fillNotes();
   if (state.music !== 'off') {
     els.musicMeta.textContent = '已随链接携带自定义音乐';
     els.musicPrev.hidden = false;
@@ -179,9 +183,10 @@
       /* 套用样式与文案，但保留用户已填的收件人与署名 */
       var keep = { to: state.to, from: state.from };
       state = C.sanitize(Object.assign({}, state, tpl.cfg, keep));
-      dirty.title = true; dirty.message = true;
+      dirty.title = true; dirty.message = true; dirty.notes = true;
       els.title.value = state.title;
       els.message.value = state.message;
+      fillNotes();
       updateCount();
       markChecks();
       scheduleSync();
@@ -241,6 +246,7 @@
       var p = item.preset;
       if (!dirty.title) { state.title = p.title; els.title.value = p.title; }
       if (!dirty.message) { state.message = p.message; els.message.value = p.message; updateCount(); }
+      if (!dirty.notes && p.notes) { state.notes = p.notes.slice(); fillNotes(); }
       scheduleSync();
     });
     els.occasionGroup.appendChild(label);
@@ -606,6 +612,13 @@
   bindText(els.to, 'to', C.LIMITS.to);
   bindText(els.title, 'title', C.LIMITS.title);
   bindText(els.from, 'from', C.LIMITS.from);
+  if (els.notes) els.notes.addEventListener('input', function () {
+    state.notes = els.notes.value.split('\n')
+      .map(function (s) { return s.trim().slice(0, C.LIMITS.note); })
+      .filter(Boolean).slice(0, C.LIMITS.notesCount);
+    dirty.notes = true;
+    scheduleSync();
+  });
   els.message.addEventListener('input', function () {
     state.message = els.message.value.slice(0, C.LIMITS.message);
     dirty.message = true;
@@ -1329,11 +1342,13 @@
     state.occasion = oc;
     state.title = preset.title;
     state.message = preset.message;
+    if (preset.notes) { state.notes = preset.notes.slice(); fillNotes(); dirty.notes = false; }
     state.theme = themeKeys[(Math.random() * themeKeys.length) | 0];
     state.effect = effectKeys[(Math.random() * effectKeys.length) | 0];
     state.font = fontKeys[(Math.random() * fontKeys.length) | 0];
     els.title.value = state.title;
     els.message.value = state.message;
+    dirty.title = false; dirty.message = false;
     updateCount();
     markChecks();
     scheduleSync();
@@ -1938,11 +1953,12 @@
   els.clearBtn.addEventListener('click', function () {
     try { localStorage.removeItem('hanabi-draft-v1'); } catch (e) { /* 忽略 */ }
     state = C.defaults();
-    dirty = { to: false, title: false, message: false, from: false };
+    dirty = { to: false, title: false, message: false, from: false, notes: false };
     els.to.value = state.to;
     els.title.value = state.title;
     els.message.value = state.message;
     els.from.value = state.from;
+    fillNotes();
     updateCount();
     stopPrev();
     state.music = 'off';
