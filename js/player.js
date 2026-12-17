@@ -50,6 +50,9 @@
     orn: $('ornDiv'),
     msg: $('cardMsg'),
     msgWrap: $('msgWrap'),
+    notesWrap: $('notesWrap'),
+    notesCap: $('notesCap'),
+    notesList: $('notesList'),
     photoWrap: $('photoWrap'),
     photoImg: $('photoImg'),
     photoFig: $('photoFig'),
@@ -1830,8 +1833,33 @@
       }, fast ? 200 : 600);
     });
   }
+  /* 心意清单：祝福语读完后，几条短句像便签一样逐条浮现。
+   * 用 stagger 延时加 .in，纯视觉、不拦后续流程；无清单时彻底隐藏。 */
+  function presentNotes(fast) {
+    if (!el.notesWrap) return;
+    var list = (cfg.notes && cfg.notes.length) ? cfg.notes : [];
+    if (!list.length) { el.notesWrap.hidden = true; return; }
+    el.notesWrap.hidden = false;
+    el.notesList.innerHTML = '';
+    list.forEach(function (txt, i) {
+      var li = document.createElement('li');
+      li.className = 'note-item';
+      var dot = document.createElement('i');
+      dot.className = 'note-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      var span = document.createElement('span');
+      span.className = 'note-text';
+      span.textContent = txt;
+      li.appendChild(dot);
+      li.appendChild(span);
+      el.notesList.appendChild(li);
+      later(function () { li.classList.add('in'); }, fast ? i * 45 : 260 + i * 230);
+    });
+  }
+
   function afterMessage(fast, onAllDone) {
     var cake = document.body.classList.contains('has-cake');
+    presentNotes(fast);
     /* 生日卡此阶段的主 CTA 是「吹蜡烛」按钮：提示语与按钮会在窄布局下
      * 贴到同一区域，先让位，吹灭后（revealSignature）再补上赠心提示 */
     if (!cake) showHint('轻触屏幕 · 赠一颗心');
@@ -1872,6 +1900,7 @@
     el.fortune.classList.remove('show');
     el.photoWrap.classList.remove('show');
     el.photoFig.classList.remove('zoomed');
+    if (el.notesWrap) { el.notesWrap.hidden = true; if (el.notesList) el.notesList.innerHTML = ''; }
     hideHint();
     el.cakeWrap.classList.remove('show');
     el.blow.classList.remove('show');
@@ -2117,6 +2146,7 @@
     renderTitle(true);
     /* 多页一并铺开：分页符折叠成换行 */
     el.msg.textContent = C.splitMessage(cfg.message).join('\n');
+    presentNotes(true);
     if (photos.length) presentPhotos();
 
     runPranks(true); // 跳过的朋友也别错过彩蛋
