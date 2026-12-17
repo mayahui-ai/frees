@@ -837,7 +837,7 @@
       var colors = (opts.palette && opts.palette.length) ? opts.palette : ['#ffd479', '#ff9de2', '#7ce7ff'];
       var light = !!opts.light;
       var dens = clamp(opts.density || 1, 0.2, 2);
-      var text = String(opts.text || '花火').slice(0, 12);
+      var text = String(opts.text || '贺卡').slice(0, 12);
       var targets = sampleText(text, w, h, dens); // 归一化采样点 [{x,y}]
       var sparks = [];   // {x,y,vx,vy,phase:seek|set|fall, tx,ty,t,color,r}
       var rockets = [];  // {x,y,vx,vy,fuse,t,color}
