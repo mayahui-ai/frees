@@ -184,6 +184,28 @@
         '--surface': '#fffdf6'
       },
       palette: ['#b03a2e', '#232520', '#8a8676', '#c9a227', '#6a675c']
+    },
+    /* 圣诞：松绿夜幕 + 烛金与红（深色主题；配飘雪最应景） */
+    christmas: {
+      label: '圣诞',
+      swatch: ['#d4b26a', '#10261f'],
+      light: false,
+      vars: {
+        '--bg-0': '#12261f',
+        '--bg-1': '#0e1f19',
+        '--bg-2': '#091712',
+        '--wash': 'rgba(212,178,106,.10)',
+        '--accent': '#d4b26a',
+        '--accent-2': '#c8503f',
+        '--grad-title': 'linear-gradient(180deg,#f6e6b8 0%,#e8c271 100%)',
+        '--ink': '#eee9da',
+        '--ink-soft': 'rgba(238,233,218,.78)',
+        '--ink-faint': 'rgba(238,233,218,.58)',
+        '--hairline': 'rgba(238,233,218,.14)',
+        '--hairline-strong': 'rgba(238,233,218,.3)',
+        '--surface': '#1a3228'
+      },
+      palette: ['#d4b26a', '#c8503f', '#4f8a63', '#f0e2bd', '#8fb08a']
     }
   };
 
