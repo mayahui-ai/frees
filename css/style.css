@@ -984,6 +984,56 @@ body[data-font="hei"] .card-title, body[data-font="hei"] .card-msg, body[data-fo
 .caret.off { display: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* 心意清单：几条想对你说的话，像便签一样逐条浮现 */
+.notes-wrap {
+  width: 100%;
+  max-width: 410px;
+  margin: 20px 0 4px;
+}
+.notes-cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: .34em;
+  color: var(--ink-faint);
+  margin-bottom: 13px;
+}
+.notes-cap::before, .notes-cap::after {
+  content: '';
+  height: 1px;
+  flex: 0 0 22px;
+  background: var(--hairline-strong);
+}
+.notes-cap::after { flex: 1 1 auto; background: var(--hairline); }
+.notes-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.note-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 14px;
+  font-size: clamp(.92rem, 3.8vw, 1rem);
+  line-height: 1.6;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--settle);
+}
+.note-item.in { opacity: 1; transform: none; }
+.note-dot {
+  flex: 0 0 auto;
+  width: 6px; height: 6px;
+  margin-top: .55em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.note-text { flex: 1 1 auto; }
+
 /* 署名行 */
 .sign-row {
   display: flex;
@@ -1615,6 +1665,7 @@ body.letter-mode .to-line,
 body.letter-mode .title-block,
 body.letter-mode .orn,
 body.letter-mode .msg-wrap,
+body.letter-mode .notes-wrap,
 body.letter-mode .cake-wrap,
 body.letter-mode .photo-wrap,
 body.letter-mode .sign-row,
@@ -2319,6 +2370,10 @@ body.letter-mode .photo-wrap { display: none; }
     font-size: clamp(1.1rem, 1.4vw, 1.3rem);
     line-height: 2.15;
   }
+  body[data-layout="scroll"] .notes-wrap,
+  body[data-layout="folding"] .notes-wrap { max-width: none; }
+  body[data-layout="scroll"] .note-item,
+  body[data-layout="folding"] .note-item { font-size: clamp(.98rem, 1.15vw, 1.08rem); }
   body[data-layout="scroll"] .photo-wrap,
   body[data-layout="folding"] .photo-wrap { justify-content: flex-start; margin: 8px 0 16px; }
   body[data-layout="scroll"] .photo,
