@@ -22,6 +22,57 @@
   <!-- 背景层：纸白底 + 极淡噪点 -->
   <div class="bg" aria-hidden="true"></div>
 
+  <!-- 节日装饰层：纯 CSS 绘制的节日元素（灯笼/爱心/圆月/南瓜…），由 body[data-motif] 控制显隐 -->
+  <div class="motif-layer" id="motifLayer" aria-hidden="true">
+    <!-- 红灯笼（春节/除夕/元宵/国庆/乔迁）：顶部两角各挂一盏 -->
+    <div class="motif motif-lantern" data-motif="lantern">
+      <span class="lantern lantern-l"><i class="lantern-cap"></i><i class="lantern-body"></i><i class="lantern-tassel"></i></span>
+      <span class="lantern lantern-r"><i class="lantern-cap"></i><i class="lantern-body"></i><i class="lantern-tassel"></i></span>
+    </div>
+    <!-- 爱心（情人节/520/七夕/女神/母亲/新婚/感谢/慰问）：缓缓上浮 -->
+    <div class="motif motif-heart" data-motif="heart">
+      <i class="heart h1"></i><i class="heart h2"></i><i class="heart h3"></i><i class="heart h4"></i><i class="heart h5"></i>
+    </div>
+    <!-- 花朵（春日/女神/母亲/儿童/康复）：角落花枝 -->
+    <div class="motif motif-flower" data-motif="flower">
+      <span class="bloom b1"></span><span class="bloom b2"></span><span class="bloom b3"></span>
+      <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>
+    </div>
+    <!-- 圆月（中秋）：右上一轮明月 + 淡淡月晕 -->
+    <div class="motif motif-moon" data-motif="moon">
+      <span class="moon-disc"></span><span class="moon-cloud c1"></span><span class="moon-cloud c2"></span>
+    </div>
+    <!-- 星光（元旦/青年/劳动/教师/父亲/毕业/考试/升职/通用） -->
+    <div class="motif motif-star" data-motif="star">
+      <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+      <i class="spark s5"></i><i class="spark s6"></i><i class="spark s7"></i><i class="spark s8"></i>
+    </div>
+    <!-- 气球（儿童节） -->
+    <div class="motif motif-balloon" data-motif="balloon">
+      <span class="balloon ba1"></span><span class="balloon ba2"></span><span class="balloon ba3"></span>
+    </div>
+    <!-- 秋叶（重阳/感恩/秋日）：飘落 -->
+    <div class="motif motif-leaf" data-motif="leaf">
+      <i class="leaf lf1"></i><i class="leaf lf2"></i><i class="leaf lf3"></i><i class="leaf lf4"></i><i class="leaf lf5"></i>
+    </div>
+    <!-- 南瓜灯（万圣节）：右下角一只南瓜 -->
+    <div class="motif motif-pumpkin" data-motif="pumpkin">
+      <span class="pumpkin"><i class="pk-stem"></i><i class="pk-eye e1"></i><i class="pk-eye e2"></i><i class="pk-mouth"></i></span>
+    </div>
+    <!-- 雪花（圣诞/冬日） -->
+    <div class="motif motif-snowflake" data-motif="snowflake">
+      <i class="flake f1">*</i><i class="flake f2">*</i><i class="flake f3">*</i><i class="flake f4">*</i><i class="flake f5">*</i>
+    </div>
+    <!-- 圣诞树（圣诞）：右下角 -->
+    <div class="motif motif-tree" data-motif="tree">
+      <span class="xtree"><i class="xt-star">★</i><i class="xt-l1"></i><i class="xt-l2"></i><i class="xt-l3"></i><i class="xt-trunk"></i></span>
+    </div>
+    <!-- 粽子（端午）：角落两只 -->
+    <div class="motif motif-zongzi" data-motif="zongzi">
+      <span class="zongzi z1"></span><span class="zongzi z2"></span>
+    </div>
+  </div>
+
   <!-- 粒子层（Canvas） -->
   <canvas id="fx" aria-hidden="true"></canvas>
 
