@@ -74,6 +74,128 @@ a { color: inherit; }
 /* 吹灭蜡烛后的暖意提亮 */
 body.lit .bg { filter: brightness(1.025) saturate(1.05); }
 
+/* ============================================================
+ * 节日装饰层：纯 CSS 绘制，body[data-motif="xxx"] 控制显隐。
+ * 位于背景之上、粒子与内容之下（z-index .5），永不拦截点击。
+ * 颜色多用主题变量 + 固定节日色，深浅主题都能看清。
+ * ============================================================ */
+.motif-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+.motif { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+body[data-motif="lantern"]  .motif-lantern,
+body[data-motif="heart"]    .motif-heart,
+body[data-motif="flower"]   .motif-flower,
+body[data-motif="moon"]     .motif-moon,
+body[data-motif="star"]     .motif-star,
+body[data-motif="balloon"]  .motif-balloon,
+body[data-motif="leaf"]     .motif-leaf,
+body[data-motif="pumpkin"]  .motif-pumpkin,
+body[data-motif="snowflake"].motif-snowflake,
+body[data-motif="tree"]     .motif-tree,
+body[data-motif="zongzi"]   .motif-zongzi { opacity: 1; }
+
+/* ---- 红灯笼：挂在顶部两角，轻微摆动；红金配色固定，深浅主题都醒目 ---- */
+.lantern { position: absolute; top: -14px; width: 62px; height: 96px; transform-origin: 50% -14px; animation: lanternSwing 4.2s ease-in-out infinite; }
+.lantern-l { left: 7%; }
+.lantern-r { right: 7%; animation-delay: -2.1s; transform: scale(.82); }
+.lantern-cap { position: absolute; left: 50%; top: 0; width: 34px; height: 10px; transform: translateX(-50%); border-radius: 3px; background: linear-gradient(180deg,#f0c96b,#b8862f); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.lantern-cap::before { content:""; position:absolute; left:50%; top:-14px; width:2px; height:14px; transform:translateX(-50%); background:#c9a24a; }
+.lantern-body { position: absolute; left: 50%; top: 10px; width: 56px; height: 60px; transform: translateX(-50%); border-radius: 46% 46% 44% 44% / 40% 40% 56% 56%; background: radial-gradient(ellipse at 32% 30%, #ff6a4d 0%, #d5241b 44%, #8f120d 100%); box-shadow: inset 0 0 14px rgba(0,0,0,.28), 0 4px 18px rgba(213,36,27,.28); }
+.lantern-body::before, .lantern-body::after { content:""; position:absolute; top:5px; bottom:5px; width:1px; background:rgba(255,221,150,.35); }
+.lantern-body::before { left:33%; } .lantern-body::after { right:33%; }
+.lantern-tassel { position: absolute; left: 50%; top: 70px; width: 4px; height: 26px; transform: translateX(-50%); background: linear-gradient(180deg,#d9a441,#f0c96b); border-radius: 0 0 4px 4px; box-shadow: -6px 2px 0 -1px #d9a441, 6px 2px 0 -1px #d9a441; }
+@keyframes lanternSwing { 0%,100%{ transform: rotate(-4deg);} 50%{ transform: rotate(4deg);} }
+.lantern-r { animation-name: lanternSwingR; }
+@keyframes lanternSwingR { 0%,100%{ transform: scale(.82) rotate(4deg);} 50%{ transform: scale(.82) rotate(-4deg);} }
+
+/* ---- 爱心：大小不一，缓缓上浮 + 淡入淡出 ---- */
+.heart { position:absolute; width:16px; height:16px; background:var(--accent,#c2185b); transform:rotate(-45deg); opacity:.32; animation: heartFloat 7s ease-in-out infinite; }
+.heart::before, .heart::after { content:""; position:absolute; width:16px; height:16px; border-radius:50%; background:inherit; }
+.heart::before { top:-8px; left:0; } .heart::after { left:8px; top:0; }
+.h1{ left:8%;  bottom:12%; transform:rotate(-45deg) scale(.7); animation-delay:-1s; }
+.h2{ right:12%; bottom:24%; transform:rotate(-45deg) scale(1.1); animation-delay:-3s; }
+.h3{ left:16%; bottom:48%; transform:rotate(-45deg) scale(.5); animation-delay:-5s; }
+.h4{ right:9%;  bottom:60%; transform:rotate(-45deg) scale(.85); animation-delay:-2s; }
+.h5{ left:7%;  bottom:78%; transform:rotate(-45deg) scale(.6); animation-delay:-4s; }
+@keyframes heartFloat { 0%{ opacity:0; margin-bottom:0;} 30%{ opacity:.36;} 70%{ opacity:.3;} 100%{ opacity:0; margin-bottom:26px;} }
+
+/* ---- 花朵：角落花枝 + 飘落花瓣 ---- */
+.bloom { position:absolute; width:26px; height:26px; border-radius:50%; background:radial-gradient(circle at 40% 40%, #fff 0 20%, var(--accent,#c2185b) 60%, transparent 72%); opacity:.5; filter:blur(.3px); }
+.b1{ left:6%; top:14%; transform:scale(1.2); }
+.b2{ right:8%; top:18%; transform:scale(.9); }
+.b3{ right:14%; bottom:12%; transform:scale(1.05); }
+.petal { position:absolute; width:12px; height:12px; border-radius:12px 0 12px 0; background:var(--accent,#c2185b); opacity:.32; animation: petalFall 9s linear infinite; }
+.p1{ left:14%; top:-5%; animation-delay:-1s; } .p2{ left:46%; top:-8%; animation-delay:-4s; transform:rotate(70deg); }
+.p3{ right:18%; top:-6%; animation-delay:-6s; transform:rotate(140deg); } .p4{ right:40%; top:-10%; animation-delay:-7.5s; transform:rotate(210deg); }
+@keyframes petalFall { 0%{ transform:translateY(0) rotate(0); opacity:0;} 10%{opacity:.32;} 90%{opacity:.28;} 100%{ transform:translateY(105vh) rotate(420deg); opacity:0;} }
+
+/* ---- 圆月：右上一轮月 + 月晕 ---- */
+.moon-disc { position:absolute; right:12%; top:9%; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 38% 36%, #fffdf2 0%, #f6e9b8 62%, #e6cf88 100%); box-shadow:0 0 60px 16px rgba(246,233,184,.26), inset -10px -8px 24px rgba(196,166,96,.25); opacity:.9; animation: moonGlow 6s ease-in-out infinite; }
+.moon-disc::after{ content:""; position:absolute; left:26px; top:30px; width:20px; height:20px; border-radius:50%; background:rgba(214,188,118,.28); box-shadow:36px 22px 0 4px rgba(214,188,118,.2), 14px 48px 0 -2px rgba(214,188,118,.22); }
+.moon-cloud { position:absolute; height:16px; border-radius:20px; background:var(--wash,rgba(243,230,184,.2)); filter:blur(4px); }
+.moon-cloud.c1{ right:8%; top:20%; width:160px; animation: cloudDrift 14s linear infinite; }
+.moon-cloud.c2{ right:20%; top:25%; width:110px; animation: cloudDrift 18s linear infinite reverse; }
+@keyframes moonGlow { 0%,100%{ box-shadow:0 0 50px 12px rgba(246,233,184,.22), inset -10px -8px 24px rgba(196,166,96,.25);} 50%{ box-shadow:0 0 72px 22px rgba(246,233,184,.34), inset -10px -8px 24px rgba(196,166,96,.25);} }
+@keyframes cloudDrift { 0%{ transform:translateX(24px);} 50%{transform:translateX(-16px);} 100%{ transform:translateX(24px);} }
+
+/* ---- 星光：四角小星闪烁 ---- */
+.spark { position:absolute; width:3px; height:3px; border-radius:50%; background:#fff6d8; box-shadow:0 0 8px 2px rgba(255,246,216,.7); animation: twinkle 3s ease-in-out infinite; }
+.spark::before,.spark::after{ content:""; position:absolute; background:inherit; }
+.spark::before{ left:-5px; top:1px; width:13px; height:1px; } .spark::after{ top:-5px; left:1px; height:13px; width:1px; }
+.s1{left:9%;top:16%;} .s2{left:22%;top:8%;animation-delay:.6s;} .s3{right:14%;top:13%;animation-delay:1.2s;}
+.s4{right:8%;top:32%;animation-delay:1.8s;} .s5{left:6%;bottom:22%;animation-delay:.9s;} .s6{right:18%;bottom:16%;animation-delay:1.5s;}
+.s7{left:38%;top:6%;animation-delay:2.1s;} .s8{right:34%;bottom:8%;animation-delay:2.6s;}
+@keyframes twinkle { 0%,100%{ opacity:.15; transform:scale(.7);} 50%{ opacity:.9; transform:scale(1.15);} }
+
+/* ---- 气球（儿童节） ---- */
+.balloon { position:absolute; width:46px; height:58px; border-radius:50% 50% 48% 48%; opacity:.72; animation: balloonFloat 5s ease-in-out infinite; }
+.balloon::after{ content:""; position:absolute; left:50%; bottom:-38px; width:1px; height:38px; background:var(--hairline-strong,rgba(0,0,0,.2)); }
+.ba1{ left:7%; top:9%; background:radial-gradient(circle at 35% 30%, #ffd0dc, #ff6f91); }
+.ba2{ right:10%; top:7%; background:radial-gradient(circle at 35% 30%, #ffe6bf, #ffb26b); animation-delay:1.2s; }
+.ba3{ right:16%; top:16%; background:radial-gradient(circle at 35% 30%, #d9f2ea, #7ed6c1); animation-delay:2.4s; transform:scale(.82); }
+@keyframes balloonFloat { 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-12px) rotate(2deg);} }
+
+/* ---- 秋叶（重阳/感恩/秋日） ---- */
+.leaf { position:absolute; top:-6%; width:16px; height:16px; border-radius:0 100% 0 100%; background:var(--accent,#c1691f); opacity:.4; animation: leafFall 11s linear infinite; }
+.lf1{left:10%;animation-delay:-1s;} .lf2{left:32%;animation-delay:-4s;transform:rotate(60deg);} .lf3{right:22%;animation-delay:-7s;transform:rotate(120deg);}
+.lf4{right:8%;animation-delay:-3s;transform:rotate(200deg);} .lf5{left:58%;animation-delay:-9s;transform:rotate(300deg);}
+@keyframes leafFall { 0%{ transform:translateY(-4vh) rotate(0); opacity:0;} 12%{opacity:.4;} 88%{opacity:.34;} 100%{ transform:translateY(108vh) rotate(540deg); opacity:0;} }
+
+/* ---- 南瓜灯（万圣节）：右下角 ---- */
+.motif-pumpkin .pumpkin { position:absolute; right:7%; bottom:6%; width:96px; height:78px; border-radius:50% 50% 46% 46%; background:radial-gradient(circle at 40% 35%, #ffab52, #e2641a 70%, #b2460e); box-shadow:inset -8px -6px 18px rgba(120,50,8,.4), 0 0 30px rgba(255,140,58,.28); opacity:.85; }
+.pumpkin .pk-stem { position:absolute; left:46%; top:-16px; width:8px; height:20px; border-radius:4px; background:#5c7a3a; transform:rotate(8deg); }
+.pumpkin .pk-eye { position:absolute; top:26px; width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:15px solid #3a1405; }
+.pumpkin .pk-eye.e1{ left:16px; transform:rotate(-12deg);} .pumpkin .pk-eye.e2{ right:16px; transform:rotate(12deg);}
+.pumpkin .pk-mouth { position:absolute; left:22px; bottom:16px; width:52px; height:16px; background:#3a1405; clip-path:polygon(0 0,20% 60%,40% 0,60% 60%,80% 0,100% 60%,100% 100%,0 100%); }
+
+/* ---- 雪花（圣诞/冬日） ---- */
+.flake { position:absolute; top:-4%; color:#fff; font-size:18px; line-height:1; opacity:.55; animation: snowFall 10s linear infinite; text-shadow:0 0 6px rgba(255,255,255,.6); }
+.f1{left:12%;animation-delay:-1s;} .f2{left:36%;font-size:13px;animation-delay:-5s;} .f3{right:20%;font-size:22px;animation-delay:-3s;}
+.f4{right:9%;font-size:11px;animation-delay:-7s;} .f5{left:62%;font-size:15px;animation-delay:-8.5s;}
+@keyframes snowFall { 0%{ transform:translateY(-4vh) rotate(0); opacity:0;} 12%{opacity:.6;} 88%{opacity:.5;} 100%{ transform:translateY(108vh) rotate(300deg); opacity:0;} }
+
+/* ---- 圣诞树（圣诞）：右下角 ---- */
+.motif-tree .xtree { position:absolute; right:8%; bottom:5%; width:100px; height:130px; opacity:.82; }
+.xtree i { position:absolute; left:50%; transform:translateX(-50%); display:block; }
+.xtree .xt-star { top:0; color:#f0c96b; font-size:20px; font-style:normal; text-shadow:0 0 12px rgba(240,201,107,.8); }
+.xtree .xt-l1 { top:20px; width:44px; height:44px; background:#1f5e3a; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.xtree .xt-l2 { top:46px; width:62px; height:50px; background:#276e44; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.xtree .xt-l3 { top:74px; width:80px; height:54px; background:#2f7d4e; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.xtree .xt-trunk { top:126px; width:14px; height:16px; background:#6b4423; border-radius:2px; }
+
+/* ---- 粽子（端午）：两角 ---- */
+.zongzi { position:absolute; width:44px; height:52px; background:linear-gradient(150deg,#8fae7a,#5f8a5a); clip-path:polygon(50% 0,100% 78%,78% 100%,22% 100%,0 78%); opacity:.62; }
+.zongzi::after{ content:""; position:absolute; left:50%; top:6px; width:2px; height:40px; background:rgba(255,255,255,.35); }
+.zongzi.z1{ left:8%; bottom:10%; transform:rotate(-12deg); }
+.zongzi.z2{ right:9%; top:14%; transform:rotate(14deg) scale(.85); }
+
+/* 减少动态效果偏好：装饰不动画，静态保留元素 */
+@media (prefers-reduced-motion: reduce) {
+  .motif * { animation: none !important; }
+}
+
 /* 全局极淡纸纹：内联 SVG feTurbulence，不引外部文件 */
 .noise {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0;
@@ -1917,6 +2039,9 @@ body.letter-mode .photo-wrap { display: none; }
   user-select: none;
 }
 .oracle.show { opacity: 1; transform: none; }
+/* 收尾互动关闭：签筒与签语彻底不占位 */
+body.no-oracle .oracle,
+body.no-oracle .fortune { display: none !important; }
 .oracle-cup {
   position: relative;
   width: 46px;
