@@ -17,8 +17,8 @@
     from: '惦记你的人',                     // 署名
     occasion: 'birthday',                   // 场景
     layout: 'portrait',                     // 版式：portrait 手机竖屏 / scroll 横卷 / folding 屏风
-    theme: 'christmas',                     // 主题（默认圣诞）
-    effect: 'snow',                         // 粒子效果（默认飘雪）
+    theme: 'aurora',                        // 主题（跟随默认场景·生日；各节日有专属配色，切换场景自动联动）
+    effect: 'fireworks',                    // 粒子效果（跟随默认场景·生日）
     font: 'song',                           // 卡面字体 kai / song / hei
     music: 'off',                           // 背景音乐：'off' 或 data:audio 音频（用户上传）
     autoMusic: 'on',                        // 节日配乐：未上传音乐时按场景自动播放合成旋律
@@ -34,7 +34,8 @@
     unlockAt: 0,                            // 定时开启：epoch 毫秒，0=不限制
     opening: 'auto',                        // 开场方式：auto 信封/礼盒 / scratch 刮刮卡 / fog 拂晓雾
     gate: 'off',                            // 开启门槛：off 无 / slider 滑动解锁
-    oracle: 'cup',                          // 收尾互动：cup 求签筒 / blindbox 拆盲盒
+    oracle: 'cup',                          // 收尾互动：off 无 / cup 求签筒 / blindbox 拆盲盒
+    motif: 'auto',                          // 节日装饰：auto 跟随场景 / off 关闭 / 具体装饰名（灯笼·爱心·月饼…）
     shake: 'off',                           // 摇一摇彩带（需要动作传感器授权，默认关）
     shine: 'off',                           // 标题流光烫金
     doodle: 'off',                          // 标题上方简笔涂鸦
@@ -52,6 +53,7 @@
   var OCCASIONS = {
     birthday: {
       label: '生日',
+      theme: "aurora", effect: "fireworks", motif: "star",
       preset: {
         title: '生日快乐',
         message: "又到了属于你的这一天。\n时间在你身上留下的，都是好看的样子。\n---\n新的一岁，愿你不慌不忙，\n有得偿所愿的运气，\n也有兜住一切的能力。\n生日快乐。",
@@ -59,79 +61,125 @@
       }
     },
     newyear: {
-      label: '新春',
+      label: '春节',
+      theme: "china", effect: "fireworks", motif: "lantern",
       preset: {
-        title: '新春快乐',
-        message: "爆竹声里辞旧岁，\n又是一年好光景。\n---\n愿你新的一年：\n日日是好日，事事顺心意。\n新春快乐。",
+        title: '新春大吉',
+        message: "爆竹声里辞旧岁，\n红灯笼照亮了回家的路。\n---\n愿你新的一年：\n日日是好日，事事顺心意，\n家人围坐，灯火可亲。\n新春快乐。",
         notes: ["愿你岁岁平安", "愿好事连连", "愿钱包鼓鼓", "愿家人常伴左右"]
       }
     },
-    midautumn: {
-      label: '中秋',
+    newyear_eve: {
+      label: '除夕',
+      theme: "china", effect: "fireworks", motif: "lantern",
       preset: {
-        title: '月圆人安',
-        message: "月亮慢慢变圆，事情慢慢变好。\n今夜的月色，想分你一半。\n---\n愿月光所至，皆是团圆。\n记得抬头看看。",
-        notes: ["愿人长久共婵娟", "愿你身边的人都在", "愿漂泊的人早团圆", "愿今夜好梦"]
+        title: '除夕守岁',
+        message: "这一夜灯火不灭，\n为的是把旧年的遗憾都守成圆满。\n---\n愿你守岁守来好运，\n跨年跨过所有不顺。\n新年，愿你我都好。",
+        notes: ["愿旧岁千般皆如意", "愿新年万事定称心", "愿阖家守岁笑团圆", "愿钟声敲响好运来"]
       }
     },
-    graduation: {
-      label: '毕业',
+    newyear_day: {
+      label: '元旦',
+      theme: "gold", effect: "fireworks", motif: "star",
       preset: {
-        title: '前程似锦',
-        message: "夏天结束了，青春没有。\n那些一起笑过的日子，我都替你收好了。\n---\n愿你此去，前程被光照亮，\n回头时，我们都在。",
-        notes: ["愿你前程似锦", "愿你归来仍少年", "愿友谊不散场", "愿下一站更精彩"]
+        title: '元旦快乐',
+        message: "新年的第一缕光，\n落在你扬起的脸上。\n---\n愿你这一年，\n所求皆如愿，所行化坦途。\n元旦快乐，新年新气象。",
+        notes: ["愿新年新气象", "愿万事开头顺", "愿所求皆如愿", "愿全年好运"]
       }
     },
-    love: {
-      label: '表白',
+    yuanxiao: {
+      label: '元宵',
+      theme: "china", effect: "lantern", motif: "lantern",
       preset: {
-        title: '心上是你',
-        message: "想了很久，还是决定告诉你。\n有些话藏着，不如说给你听。\n---\n遇见你，\n是我所有好运的开始。\n往后的日子，想和你一起。",
-        notes: ["遇见你是我的幸运", "想和你走很久很久", "你是我最想留住的幸运", "余生请多指教"]
+        title: '元宵团圆',
+        message: "灯火一亮，年就算过圆了。\n一碗汤圆，甜到心里。\n---\n愿你碗里汤圆甜，\n身边人常伴，好梦都圆。",
+        notes: ["愿你团圆美满", "愿好事连连", "愿生活甜甜蜜蜜", "愿灯火可亲人长久"]
       }
     },
-    thanks: {
-      label: '感谢',
+    valentine: {
+      label: '情人节',
+      theme: "rose", effect: "petals", motif: "heart",
       preset: {
-        title: '谢谢你',
-        message: "有些谢意，一直没说出口。\n今天想认真告诉你。\n---\n谢谢你来过我的生活，\n像冬天里的一杯热茶。\n这份心意，记得收好。",
-        notes: ["谢谢你的好意", "谢谢你一直都在", "有你真好", "愿好运常伴你左右"]
+        title: '我爱你',
+        message: "这一天，所有的玫瑰都在替人说话。\n而我想说的，只有一句。\n---\n遇见你之后，\n普通的日子也开始发光。\n余生，想和你一起过。",
+        notes: ["你是我最想留住的幸运", "想和你从今天走到白头", "你是我平淡生活里的光", "余生请多指教"]
       }
     },
-    christmas: {
-      label: '圣诞',
+    love520: {
+      label: '520',
+      theme: "rose", effect: "petals", motif: "heart",
       preset: {
-        title: '平安喜乐',
-        message: "铃儿响，雪落下来的声音很轻。\n这个冬天，有我就不会冷。\n---\n愿你平安喜乐，\n所念的人都在身边。\n圣诞快乐。",
-        notes: ["愿你平安喜乐", "愿你被温暖包围", "愿雪花带来好运", "愿你所念皆如愿"]
+        title: '我爱你',
+        message: "520，是我藏在数字里的告白。\n说不出口的，就让它替我说。\n---\n世界很大，\n可我的目光所及，一直是你。\n爱你，不止今天。",
+        notes: ["我爱你", "你是我的心头好", "往后余生都是你", "此生有你足矣"]
       }
     },
-    teacher: {
-      label: '教师节',
+    womens: {
+      label: '女神节',
+      theme: "rose", effect: "petals", motif: "flower",
       preset: {
-        title: '师恩难忘',
-        message: "粉笔写下的不止黑板，\n还有我们的一生。\n---\n谢谢您，老师。\n愿您桃李满天下，\n岁月待您温柔。",
-        notes: ["老师您辛苦了", "愿您健康常伴", "愿桃李芬芳满园", "师恩难忘铭记一生"]
+        title: '女神节快乐',
+        message: "你不必是谁的谁，\n你只是闪闪发光的你自己。\n---\n愿你永远有热爱，\n也有被爱的底气。\n今天，做自己的女王。",
+        notes: ["愿你光芒万丈", "愿你被温柔以待", "愿你活成喜欢的样子", "愿你永远自由"]
+      }
+    },
+    qingming: {
+      label: '清明',
+      theme: "mist", effect: "dandelion", motif: "leaf",
+      preset: {
+        title: '清明安康',
+        message: "春风拂过柳梢，\n想念的人，被风轻轻记起。\n---\n愿你带着思念，也带着力量，\n把日子过成他们希望的样子。\n春风正好，向前走。",
+        notes: ["愿春风带去思念", "愿故人安息长眠", "愿你珍惜眼前人", "愿日子向阳而生"]
+      }
+    },
+    labour: {
+      label: '劳动节',
+      theme: "gold", effect: "confetti", motif: "star",
+      preset: {
+        title: '劳动节快乐',
+        message: "每一双认真的手，\n都值得被时光温柔相待。\n---\n愿你忙有所值，闲有所趣，\n付出的都有回响。\n劳动节快乐，辛苦了。",
+        notes: ["愿你劳有所得", "愿你忙里偷闲", "愿付出皆有回响", "愿你被善待"]
+      }
+    },
+    youth: {
+      label: '青年节',
+      theme: "aurora", effect: "fireflies", motif: "star",
+      preset: {
+        title: '五四青年节',
+        message: "年轻的好处是，\n总还有无限可能在前面等你。\n---\n愿你永远有热血，\n也永远有从容。\n以青春之名，赴山河之约。",
+        notes: ["愿你热血不减", "愿你勇敢追梦", "愿你眼里有光", "愿你未来可期"]
+      }
+    },
+    children: {
+      label: '儿童节',
+      theme: "candy", effect: "confetti", motif: "balloon",
+      preset: {
+        title: '儿童节快乐',
+        message: "愿你永远有孩子的眼睛，\n看什么都新鲜，摔倒了也能笑出声。\n---\n今天，就做个快乐的小孩。\n世界欠你的糖，都补给你。",
+        notes: ["愿你童心未泯", "愿你快乐无忧", "愿世界待你温柔", "愿你笑口常开"]
+      }
+    },
+    dragonboat: {
+      label: '端午',
+      theme: "mist", effect: "dandelion", motif: "zongzi",
+      preset: {
+        title: '端午安康',
+        message: "粽叶包住好日子，\n艾草挂上门楣。\n---\n愿你安康顺遂，\n诸邪退散，百事亨通。",
+        notes: ["端午安康", "愿你百病不侵", "愿你顺遂平安", "愿好运连连"]
       }
     },
     qixi: {
       label: '七夕',
+      theme: "starry", effect: "starfield", motif: "heart",
       preset: {
-        title: '今夜星河',
-        message: "银河再宽，\n也挡不住想见你的人。\n---\n今晚的星星，都是我。\n愿有情人，终成眷属。",
-        notes: ["愿你遇见对的那个TA", "愿相思都有回响", "愿有情人终成眷属", "愿今夜星河作证"]
-      }
-    },
-    move: {
-      label: '乔迁',
-      preset: {
-        title: '乔迁之喜',
-        message: "新居落成，灯火可亲。\n从此有了自己的小天地。\n---\n愿新家盛满笑声，\n日子越过越亮堂。",
-        notes: ["乔迁大吉", "愿新家温暖如春", "愿日子越过越红火", "愿笑语常闻满庭"]
+        title: '七夕快乐',
+        message: "银河再宽，\n也挡不住想见你的人。\n---\n今晚的星星，都在为有情人作证。\n愿相思都有回响，\n愿有情人终成眷属。",
+        notes: ["愿鹊桥架起相思", "愿相思都有回响", "愿有情人终成眷属", "愿今夜星河作证"]
       }
     },
     mothers: {
       label: '母亲节',
+      theme: "rose", effect: "petals", motif: "flower",
       preset: {
         title: '妈妈辛苦了',
         message: "你把最好的都给了我，\n却总说自己不缺什么。\n---\n这一次，换我来疼你。\n愿你少些操劳，多些欢喜。",
@@ -140,38 +188,142 @@
     },
     fathers: {
       label: '父亲节',
+      theme: "gold", effect: "starfield", motif: "star",
       preset: {
         title: '爸爸辛苦了',
         message: "你的爱不太会说出口，\n都藏在默默做的事里。\n---\n我都懂，也都记得。\n爸爸，谢谢你撑起这个家。",
         notes: ["爸爸谢谢你", "愿您身体健康", "愿您少些操心", "您的爱我都懂"]
       }
     },
-    yuanxiao: {
-      label: '元宵',
+    teacher: {
+      label: '教师节',
+      theme: "gold", effect: "fireflies", motif: "star",
       preset: {
-        title: '元宵团圆',
-        message: "灯火一亮，年就算过圆了。\n一碗汤圆，甜到心里。\n---\n愿你碗里汤圆甜，\n身边人常伴，好梦都圆。",
-        notes: ["愿你团圆美满", "愿好事连连", "愿生活甜甜蜜蜜", "愿灯火可亲人长久"]
+        title: '师恩难忘',
+        message: "粉笔写下的不止黑板，\n还有我们的一生。\n---\n谢谢您，老师。\n愿您桃李满天下，\n岁月待您温柔。",
+        notes: ["老师您辛苦了", "愿您健康常伴", "愿桃李芬芳满园", "师恩难忘铭记一生"]
       }
     },
-    dragonboat: {
-      label: '端午',
+    midautumn: {
+      label: '中秋',
+      theme: "moonface", effect: "lantern", motif: "moon",
       preset: {
-        title: '端午安康',
-        message: "粽叶包住好日子，\n艾草挂上门楣。\n---\n愿你安康顺遂，\n诸邪退散，百事亨通。",
-        notes: ["端午安康", "愿你百病不侵", "愿你顺遂平安", "愿好运连连"]
+        title: '中秋快乐',
+        message: "月亮慢慢变圆，事情慢慢变好。\n今夜的月色，想分你一半。\n---\n愿月光所至，皆是团圆。\n记得抬头看看那轮月亮。",
+        notes: ["愿人长久共婵娟", "愿你身边的人都在", "愿漂泊的人早团圆", "愿今夜好梦"]
       }
     },
-    children: {
-      label: '儿童节',
+    nationalday: {
+      label: '国庆',
+      theme: "china", effect: "fireworks", motif: "lantern",
       preset: {
-        title: '儿童节快乐',
-        message: "愿你永远有孩子的眼睛，\n看什么都新鲜，摔倒了也能笑出声。\n---\n今天，就做个快乐的小孩。",
-        notes: ["愿你童心未泯", "愿你快乐无忧", "愿世界待你温柔", "愿你笑口常开"]
+        title: '国庆快乐',
+        message: "山河锦绣，\n灯火里的中国，正闪闪发光。\n---\n愿你目光所至皆华夏，\n五星闪耀皆信仰。\n国庆快乐，愿你与有荣焉。",
+        notes: ["愿祖国繁荣昌盛", "愿山河无恙人间皆安", "愿五星照耀前程", "愿你与有荣焉"]
+      }
+    },
+    chongyang: {
+      label: '重阳',
+      theme: "harvest", effect: "dandelion", motif: "leaf",
+      preset: {
+        title: '重阳安康',
+        message: "登高望远，\n把思念折进秋风里。\n---\n愿家中长辈安康，\n岁岁重阳，今又重阳。\n愿岁月善待每一位老人。",
+        notes: ["愿长辈福寿安康", "愿登高步步高", "愿秋日胜春朝", "愿家家皆安康"]
+      }
+    },
+    halloween: {
+      label: '万圣节',
+      theme: "pumpkin", effect: "fireflies", motif: "pumpkin",
+      preset: {
+        title: '万圣节快乐',
+        message: "今晚南瓜灯亮起，\n世界偷偷变了一场魔术。\n---\n愿你扮得了鬼脸，\n也守得住童心。\n不给糖就捣蛋！",
+        notes: ["愿你玩得开心", "愿童心永不散场", "愿好运不请自来", "愿今晚满是惊喜"]
+      }
+    },
+    thanksgiving: {
+      label: '感恩节',
+      theme: "harvest", effect: "dandelion", motif: "leaf",
+      preset: {
+        title: '感恩有你',
+        message: "这一年，\n谢谢一直陪在身边的你。\n---\n感恩相遇，感恩陪伴，\n感恩所有的不期而遇。\n有你，真好。",
+        notes: ["感恩有你", "愿温暖常伴", "愿情谊长存", "愿好运相随"]
+      }
+    },
+    christmas: {
+      label: '圣诞',
+      theme: "christmas", effect: "snow", motif: "tree",
+      preset: {
+        title: '平安喜乐',
+        message: "铃儿响，雪落下来的声音很轻。\n这个冬天，有我就不会冷。\n---\n愿你平安喜乐，\n所念的人都在身边。\n圣诞快乐。",
+        notes: ["愿你平安喜乐", "愿你被温暖包围", "愿雪花带来好运", "愿你所念皆如愿"]
+      }
+    },
+    graduation: {
+      label: '毕业',
+      theme: "aurora", effect: "petals", motif: "star",
+      preset: {
+        title: '前程似锦',
+        message: "夏天结束了，青春没有。\n那些一起笑过的日子，我都替你收好了。\n---\n愿你此去，前程被光照亮，\n回头时，我们都在。",
+        notes: ["愿你前程似锦", "愿你归来仍少年", "愿友谊不散场", "愿下一站更精彩"]
+      }
+    },
+    exam: {
+      label: '考试加油',
+      theme: "aurora", effect: "fireflies", motif: "star",
+      preset: {
+        title: '考试加油',
+        message: "你熬过的夜、刷过的题，\n都会在考场上变成底气。\n---\n稳稳地写，我在外面等你。\n愿你金榜题名，旗开得胜。",
+        notes: ["愿你金榜题名", "愿你考的全会", "愿你超常发挥", "放平心态你很棒"]
+      }
+    },
+    move: {
+      label: '乔迁',
+      theme: "gold", effect: "confetti", motif: "lantern",
+      preset: {
+        title: '乔迁之喜',
+        message: "新居落成，灯火可亲。\n从此有了自己的小天地。\n---\n愿新家盛满笑声，\n日子越过越亮堂。",
+        notes: ["乔迁大吉", "愿新家温暖如春", "愿日子越过越红火", "愿笑语常闻满庭"]
+      }
+    },
+    wedding: {
+      label: '新婚',
+      theme: "rose", effect: "petals", motif: "heart",
+      preset: {
+        title: '新婚快乐',
+        message: "从今往后，\n一个人变成两个人，一件事变成一辈子。\n---\n愿你二人，琴瑟和鸣，岁月静好，\n白首不相离。\n新婚快乐。",
+        notes: ["愿百年好合", "愿永结同心", "愿岁月静好", "愿白首不相离"]
+      }
+    },
+    promotion: {
+      label: '升职',
+      theme: "gold", effect: "confetti", motif: "star",
+      preset: {
+        title: '升职加薪',
+        message: "所有的努力，\n终于在这个时刻开花结果。\n---\n愿你此后步步高升，前程似锦，\n所有的付出都被看见。\n恭喜升职！",
+        notes: ["愿步步高升", "愿前程似锦", "愿付出被看见", "愿薪水翻倍"]
+      }
+    },
+    recovery: {
+      label: '康复',
+      theme: "mist", effect: "bubbles", motif: "flower",
+      preset: {
+        title: '早日康复',
+        message: "慢一点没关系，\n身体会在你的耐心里慢慢好起来。\n---\n愿你日日好转，夜夜安睡，\n早日恢复往日的神采。\n我们都在等你。",
+        notes: ["愿早日康复", "愿夜夜安睡", "愿日日好转", "愿你笑口常开"]
+      }
+    },
+    thanks: {
+      label: '感谢',
+      theme: "aurora", effect: "fireflies", motif: "heart",
+      preset: {
+        title: '谢谢你',
+        message: "有些谢意，一直没说出口。\n今天想认真告诉你。\n---\n谢谢你来过我的生活，\n像冬天里的一杯热茶。\n这份心意，记得收好。",
+        notes: ["谢谢你的好意", "谢谢你一直都在", "有你真好", "愿好运常伴你左右"]
       }
     },
     sorry: {
       label: '道歉',
+      theme: "mist", effect: "rainglass", motif: "heart",
       preset: {
         title: '对不起',
         message: "那句话说出口我就后悔了。\n翻来覆去想了很久。\n---\n对不起，是我的不对。\n愿意的话，我们重新开始。",
@@ -180,26 +332,47 @@
     },
     comfort: {
       label: '慰问',
+      theme: "aurora", effect: "aurora", motif: "heart",
       preset: {
         title: '会好起来的',
         message: "难的日子不会一直难。\n你已经撑了很久，很了不起了。\n---\n我在，随时都在。\n慢慢来，一切都会好起来。",
         notes: ["你已经很棒了", "我一直在", "愿阴霾早日散去", "愿你重拾笑容"]
       }
     },
-    exam: {
-      label: '考试加油',
-      preset: {
-        title: '考试加油',
-        message: "你熬过的夜、刷过的题，\n都会在考场上变成底气。\n---\n稳稳地写，我在外面等你。\n愿你金榜题名，旗开得胜。",
-        notes: ["愿你金榜题名", "愿你考的全会", "愿你超常发挥", "放平心态你很棒"]
-      }
-    },
     universal: {
       label: '通用',
+      theme: "night", effect: "starfield", motif: "star",
       preset: {
         title: '心想事成',
         message: "把这句祝福放进夜空，\n替我说给你听。\n---\n愿你眼里有星辰，\n心里有暖意，路上有清风。",
         notes: ["愿你心想事成", "愿你眼里有光", "愿你被温柔以待", "愿你前路坦荡"]
+      }
+    },
+    spring: {
+      label: '春日',
+      theme: "sakura", effect: "petals", motif: "flower",
+      preset: {
+        title: '春日安好',
+        message: "春风一吹，\n所有的美好都开始发芽。\n---\n愿你在这个春天，\n遇见花开，也遇见更好的自己。\n春日安好。",
+        notes: ["愿你心若繁花", "愿春风得意", "愿你遇见花开", "愿美好发芽"]
+      }
+    },
+    autumn: {
+      label: '秋日',
+      theme: "harvest", effect: "dandelion", motif: "leaf",
+      preset: {
+        title: '秋日安康',
+        message: "秋天把世界染成金色，\n也把成熟送给了你。\n---\n愿你在这个秋天，\n收获满满，心安事顺。\n秋日安康。",
+        notes: ["愿你秋收满满", "愿心安事顺", "愿岁月静好", "愿好运如叶落"]
+      }
+    },
+    winter: {
+      label: '冬日',
+      theme: "mist", effect: "snow", motif: "snowflake",
+      preset: {
+        title: '冬日暖阳',
+        message: "天冷了，\n记得给自己多一份温暖。\n---\n愿你冬日有暖阳，\n手边有热茶，心里有牵挂。\n愿你温暖过冬。",
+        notes: ["愿你冬日暖阳", "愿手边有热茶", "愿你温暖如初", "愿好运不结冰"]
       }
     }
   };
@@ -245,8 +418,26 @@
 
   /* ---------- 收尾互动皮肤 ---------- */
   var ORACLES = {
+    off:      { label: '不要（直接结束）' },
     cup:      { label: '求签筒' },
     blindbox: { label: '拆盲盒' }
+  };
+
+  /* ---------- 节日装饰元素（纯 CSS 绘制，跟随场景 auto 或手动指定） ---------- */
+  var MOTIFS = {
+    auto:      { label: '跟随节日' },
+    off:       { label: '不要装饰' },
+    lantern:   { label: '红灯笼' },
+    heart:     { label: '爱心' },
+    flower:    { label: '花朵' },
+    moon:      { label: '圆月' },
+    star:      { label: '星光' },
+    balloon:   { label: '气球' },
+    leaf:      { label: '秋叶' },
+    pumpkin:   { label: '南瓜灯' },
+    snowflake: { label: '雪花' },
+    tree:      { label: '圣诞树' },
+    zongzi:    { label: '粽子' }
   };
 
   /* ---------- 开启门槛：正式内容前加一道轻交互 ---------- */
@@ -379,7 +570,8 @@
   var LINK_CUSTOM_CHARS = 260000;
 
   /* 兜底白名单；若 themes.js / effects.js 已加载，则优先用它们的注册表 */
-  var FALLBACK_THEMES = ['aurora', 'midnight', 'sakura', 'sunset', 'night', 'ink', 'neon', 'ticket', 'paper', 'christmas'];
+  var FALLBACK_THEMES = ['aurora', 'midnight', 'sakura', 'sunset', 'night', 'ink', 'neon', 'ticket', 'paper', 'christmas',
+    'china', 'gold', 'rose', 'starry', 'moonface', 'candy', 'harvest', 'pumpkin', 'mist'];
   var FALLBACK_EFFECTS = ['fireworks', 'confetti', 'starfield', 'snow', 'petals', 'meteor', 'lantern', 'fireflies', 'aurora', 'bubbles',
     'textfireworks', 'startrail', 'ocean', 'dandelion', 'rainglass', 'matrix', 'paperplane'];
   var FALLBACK_FONTS = ['kai', 'song', 'hei'];
@@ -516,6 +708,7 @@
     if (Object.prototype.hasOwnProperty.call(OPENINGS, raw.opening)) cfg.opening = raw.opening;
     if (Object.prototype.hasOwnProperty.call(ORACLES, raw.oracle)) cfg.oracle = raw.oracle;
     if (Object.prototype.hasOwnProperty.call(GATES, raw.gate)) cfg.gate = raw.gate;
+    if (Object.prototype.hasOwnProperty.call(MOTIFS, raw.motif)) cfg.motif = raw.motif;
     /* 布尔型开关：只认 'on' / 'off' 两个值 */
     ['shake', 'shine', 'doodle', 'spectrum', 'trail', 'photoScratch', 'photoCompare', 'autoMusic'].forEach(function (k) {
       if (raw[k] === 'on' || raw[k] === 'off') cfg[k] = raw[k];
@@ -709,11 +902,38 @@
     fathers:   ['爸爸辛苦了', '如山安稳', '愿您安康', '爱在心间', '福寿绵长', '一切都好'],
     sorry:     ['冰释前嫌', '和好如初', '心有灵犀', '愿你释怀', '重新来过', '我在这里'],
     comfort:   ['会好起来的', '你很坚强', '风雨会停', '我在你身边', '慢慢来', '阳光总在风雨后'],
+    newyear_eve:['辞旧迎新', '守岁纳福', '阖家团圆', '好运连年', '万事更新', '福气满门'],
+    newyear_day:['元旦快乐', '新年新气象', '开门见喜', '岁岁欢愉', '步步高升', '所愿皆成'],
+    valentine: ['我爱你', '心心相印', '满眼是你', '一生一世', '比翼双飞', '情有独钟'],
+    love520:   ['我爱你', '此生有你', '满心满眼', '天长地久', '只钟情你', '余生是你'],
+    womens:    ['女神快乐', '闪闪发光', '做你自己', '光芒万丈', '被爱包围', '自由绽放'],
+    qingming:  ['清明安康', '春风送暖', '思念长存', '向阳而生', '岁岁安好', '万物生长'],
+    labour:    ['劳动光荣', '劳有所得', '忙有所值', '致敬辛苦', '节日快乐', '充实快乐'],
+    youth:     ['青春万岁', '热血不灭', '未来可期', '勇敢追梦', '眼里有光', '前程似锦'],
+    nationalday:['国庆快乐', '山河锦绣', '国泰民安', '与有荣焉', '盛世华章', '繁荣昌盛'],
+    chongyang:['重阳安康', '登高望远', '福寿绵长', '敬老尊贤', '岁岁平安', '菊香满园'],
+    halloween: ['万圣快乐', '不给糖就捣蛋', '玩得开心', '惊喜连连', '胆量满分', '奇趣夜行'],
+    thanksgiving:['感恩有你', '心存感激', '温暖常在', '情谊长存', '知足常乐', '因你而暖'],
+    wedding:   ['新婚快乐', '百年好合', '永结同心', '白首不离', '琴瑟和鸣', '天作之合'],
+    promotion: ['升职加薪', '步步高升', '前程似锦', '实至名归', '更上层楼', '大展宏图'],
+    recovery:  ['早日康复', '平安喜乐', '慢慢变好', '喜迎安康', '笑口常开', '健健康康'],
+    spring:    ['春日安好', '心若繁花', '春风得意', '美好发芽', '向阳生长', '万物可爱'],
+    autumn:    ['秋日安康', '秋收满满', '心安事顺', '岁月静好', '金秋送爽', '硕果累累'],
+    winter:    ['冬日暖阳', '温暖如初', '岁岁安暖', '好运不结冰', '心中有暖', '静待春来'],
     universal: ['心想事成', '万事胜意', '一切顺利', '美好发生', '如愿以偿', '好运常伴']
   };
 
   /* 返回 { no: 'NO.xxxx', text: '签语' }；同一链接永远同一句。
    * 传入 occasion 时优先抽该场景的专属签语。 */
+  /* 解析节日装饰：auto 时取场景配置的 motif；off 或具体值原样返回。
+   * 旧卡无 motif 字段 → 默认 auto → 跟随场景，天然向后兼容。 */
+  function motifOf(occasion, motif) {
+    var m = motif || 'auto';
+    if (m !== 'auto') return (MOTIFS[m] && m !== 'off') ? m : (m === 'off' ? 'off' : 'none');
+    var oc = OCCASIONS[occasion];
+    return (oc && oc.motif) ? oc.motif : 'none';
+  }
+
   function fortuneOf(code, occasion) {
     var n = 0;
     var s = String(code || '');
@@ -896,6 +1116,7 @@
     LAYOUTS: LAYOUTS,
     OPENINGS: OPENINGS,
     ORACLES: ORACLES,
+    MOTIFS: MOTIFS,
     GATES: GATES,
     POEMS: POEMS,
     PRANKS: PRANKS,
@@ -925,6 +1146,7 @@
     isLockedCode: isLockedCode,
     editionOf: editionOf,
     fortuneOf: fortuneOf,
+    motifOf: motifOf,
     splitMessage: splitMessage,
     composeBlessing: composeBlessing,
     escapeHtml: escapeHtml,
