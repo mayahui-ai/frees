@@ -314,8 +314,13 @@
         : opening === 'wish' ? '写一句心愿 · 放一盏天灯'
         : '点 按 开 启';
     }
-    /* 收尾互动皮肤：求签筒 / 拆盲盒（同一套交互逻辑，不同外观） */
+    /* 节日装饰：由场景/手动 motif 解析出具体装饰，写到 body 供 CSS 显隐。
+     * 旧卡无 motif 字段 → motifOf 返回 'none'（场景未配装饰时），不显示，向后兼容。 */
+    var motif = C.motifOf(cfg.occasion, cfg.motif);
+    document.body.setAttribute('data-motif', motif === 'off' ? 'none' : motif);
+    /* 收尾互动皮肤：off 不要 / cup 求签筒 / blindbox 拆盲盒（同一套交互逻辑） */
     document.body.classList.toggle('oracle-box', cfg.oracle === 'blindbox');
+    document.body.classList.toggle('no-oracle', cfg.oracle === 'off');
     if (el.oracle) el.oracle.setAttribute('aria-label', cfg.oracle === 'blindbox' ? '摇一摇盲盒，抽出签语' : '摇一摇签筒，抽出签语');
     /* 标题流光 / 简笔涂鸦 */
     document.body.classList.toggle('title-shine', cfg.shine === 'on');
@@ -1792,9 +1797,12 @@
       /* 印章滞后半拍盖落 */
       later(function () { el.seal.classList.add('stamped'); }, 420);
     }
-    /* 帖号签语：先出签筒请 TA 摇两下；不动也会自动出签 */
-    later(showOracle, fast ? 200 : 500);
-    later(drawFortune, (REDUCED || PREVIEW) ? 800 : (fast ? 650 : 4200));
+    /* 帖号签语：先出签筒请 TA 摇两下；不动也会自动出签。
+     * oracle=off 时整段跳过——不显示签筒，也不出签语，干净收尾。 */
+    if (cfg.oracle !== 'off') {
+      later(showOracle, fast ? 200 : 500);
+      later(drawFortune, (REDUCED || PREVIEW) ? 800 : (fast ? 650 : 4200));
+    }
     /* 生日卡：蜡烛吹灭后按钮退场，此刻把「赠心」提示补上 */
     if (document.body.classList.contains('has-cake')) showHint('轻触屏幕 · 赠一颗心');
     later(hideHint, 2600);
