@@ -206,6 +206,204 @@
         '--surface': '#1a3228'
       },
       palette: ['#d4b26a', '#c8503f', '#4f8a63', '#f0e2bd', '#8fb08a']
+    },
+    /* 中国红：正红 + 烫金（深色主题；春节/除夕/元宵/国庆，配灯笼最应景） */
+    china: {
+      label: '中国红',
+      swatch: ['#f0c96b', '#8c1c17'],
+      light: false,
+      vars: {
+        '--bg-0': '#8f1f19',
+        '--bg-1': '#781712',
+        '--bg-2': '#5e100c',
+        '--wash': 'rgba(240,201,107,.14)',
+        '--accent': '#f0c96b',
+        '--accent-2': '#f4e3c0',
+        '--grad-title': 'linear-gradient(180deg,#fff3d4 0%,#f0c96b 100%)',
+        '--ink': '#fff5e2',
+        '--ink-soft': 'rgba(255,245,226,.82)',
+        '--ink-faint': 'rgba(255,245,226,.6)',
+        '--hairline': 'rgba(255,245,226,.2)',
+        '--hairline-strong': 'rgba(255,245,226,.38)',
+        '--surface': '#a52a20'
+      },
+      palette: ['#f0c96b', '#ffe8b8', '#e8634a', '#fff5e2', '#d9a441']
+    },
+    /* 鎏金：墨黑 + 金（深色主题；元旦/劳动/教师/父亲/乔迁/升职，端庄大气） */
+    gold: {
+      label: '鎏金',
+      swatch: ['#e0b558', '#171512'],
+      light: false,
+      vars: {
+        '--bg-0': '#181612',
+        '--bg-1': '#120f0c',
+        '--bg-2': '#0c0a08',
+        '--wash': 'rgba(224,181,88,.12)',
+        '--accent': '#e0b558',
+        '--accent-2': '#c9a86a',
+        '--grad-title': 'linear-gradient(180deg,#fbf0cf 0%,#e0b558 100%)',
+        '--ink': '#f2ead6',
+        '--ink-soft': 'rgba(242,234,214,.8)',
+        '--ink-faint': 'rgba(242,234,214,.58)',
+        '--hairline': 'rgba(242,234,214,.16)',
+        '--hairline-strong': 'rgba(242,234,214,.32)',
+        '--surface': '#241f18'
+      },
+      palette: ['#e0b558', '#f5e3b0', '#c9a86a', '#f2ead6', '#a98a52']
+    },
+    /* 玫瑰：胭脂粉 + 深玫红（浅色主题；情人节/520/女神节/母亲节/新婚） */
+    rose: {
+      label: '玫瑰',
+      swatch: ['#c2185b', '#fff2f5'],
+      light: true,
+      vars: {
+        '--bg-0': '#fff5f7',
+        '--bg-1': '#fde9ee',
+        '--bg-2': '#f8d6e0',
+        '--wash': 'rgba(194,24,91,.1)',
+        '--accent': '#c2185b',
+        '--accent-2': '#e091a8',
+        '--grad-title': 'linear-gradient(180deg,#8e123f 0%,#c2185b 100%)',
+        '--ink': '#5a162c',
+        '--ink-soft': 'rgba(90,22,44,.78)',
+        '--ink-faint': 'rgba(90,22,44,.62)',
+        '--hairline': 'rgba(90,22,44,.14)',
+        '--hairline-strong': 'rgba(90,22,44,.3)',
+        '--surface': '#fffafc'
+      },
+      palette: ['#c2185b', '#e091a8', '#f4b8c9', '#8e123f', '#e8a0b5']
+    },
+    /* 星河：靛蓝 + 星紫（深色主题；七夕，配星空/流星） */
+    starry: {
+      label: '星河',
+      swatch: ['#b9a7ff', '#141033'],
+      light: false,
+      vars: {
+        '--bg-0': '#17123a',
+        '--bg-1': '#110d2b',
+        '--bg-2': '#0b081e',
+        '--wash': 'rgba(185,167,255,.12)',
+        '--accent': '#b9a7ff',
+        '--accent-2': '#e0b7ff',
+        '--grad-title': 'linear-gradient(180deg,#f2ecff 0%,#b9a7ff 100%)',
+        '--ink': '#efe9ff',
+        '--ink-soft': 'rgba(239,233,255,.8)',
+        '--ink-faint': 'rgba(239,233,255,.58)',
+        '--hairline': 'rgba(239,233,255,.16)',
+        '--hairline-strong': 'rgba(239,233,255,.32)',
+        '--surface': '#221a4a'
+      },
+      palette: ['#b9a7ff', '#e0b7ff', '#ffe6a7', '#efe9ff', '#8fb0ff']
+    },
+    /* 月白：靛青夜幕 + 月华（深色主题；中秋，配圆月/天灯） */
+    moonface: {
+      label: '月白',
+      swatch: ['#f3e6b8', '#15233b'],
+      light: false,
+      vars: {
+        '--bg-0': '#16243c',
+        '--bg-1': '#101b2f',
+        '--bg-2': '#0a1425',
+        '--wash': 'rgba(243,230,184,.12)',
+        '--accent': '#f3e6b8',
+        '--accent-2': '#a9c8e8',
+        '--grad-title': 'linear-gradient(180deg,#fffaea 0%,#f3e6b8 100%)',
+        '--ink': '#eef3fb',
+        '--ink-soft': 'rgba(238,243,251,.8)',
+        '--ink-faint': 'rgba(238,243,251,.58)',
+        '--hairline': 'rgba(238,243,251,.16)',
+        '--hairline-strong': 'rgba(238,243,251,.32)',
+        '--surface': '#1e3050'
+      },
+      palette: ['#f3e6b8', '#fff8dc', '#a9c8e8', '#eef3fb', '#c8b47a']
+    },
+    /* 糖果：蜜桃粉 + 奶油（浅色主题；儿童节） */
+    candy: {
+      label: '糖果',
+      swatch: ['#ff6f91', '#fff6ec'],
+      light: true,
+      vars: {
+        '--bg-0': '#fff8f0',
+        '--bg-1': '#ffeede',
+        '--bg-2': '#ffdfc9',
+        '--wash': 'rgba(255,111,145,.12)',
+        '--accent': '#ff6f91',
+        '--accent-2': '#ffb26b',
+        '--grad-title': 'linear-gradient(180deg,#c9335a 0%,#ff6f91 100%)',
+        '--ink': '#6b2738',
+        '--ink-soft': 'rgba(107,39,56,.78)',
+        '--ink-faint': 'rgba(107,39,56,.62)',
+        '--hairline': 'rgba(107,39,56,.14)',
+        '--hairline-strong': 'rgba(107,39,56,.3)',
+        '--surface': '#fffdf8'
+      },
+      palette: ['#ff6f91', '#ffb26b', '#7ed6c1', '#9b7fe0', '#ffd36b']
+    },
+    /* 秋收：赭橙 + 米金（浅色主题；感恩/重阳/秋日） */
+    harvest: {
+      label: '秋收',
+      swatch: ['#c1691f', '#f7efe0'],
+      light: true,
+      vars: {
+        '--bg-0': '#faf3e6',
+        '--bg-1': '#f3e6d0',
+        '--bg-2': '#e8d4b4',
+        '--wash': 'rgba(193,105,31,.14)',
+        '--accent': '#b5641f',
+        '--accent-2': '#8a8a4a',
+        '--grad-title': 'linear-gradient(180deg,#7a3d12 0%,#b5641f 100%)',
+        '--ink': '#4a2c12',
+        '--ink-soft': 'rgba(74,44,18,.78)',
+        '--ink-faint': 'rgba(74,44,18,.62)',
+        '--hairline': 'rgba(74,44,18,.16)',
+        '--hairline-strong': 'rgba(74,44,18,.32)',
+        '--surface': '#fffaf0'
+      },
+      palette: ['#c1691f', '#e09a3f', '#8a8a4a', '#a8451c', '#d9b06a']
+    },
+    /* 南瓜夜：暗紫橙（深色主题；万圣节） */
+    pumpkin: {
+      label: '南瓜夜',
+      swatch: ['#ff8c3a', '#1c1230'],
+      light: false,
+      vars: {
+        '--bg-0': '#1e1530',
+        '--bg-1': '#170f26',
+        '--bg-2': '#100a1c',
+        '--wash': 'rgba(255,140,58,.14)',
+        '--accent': '#ff8c3a',
+        '--accent-2': '#b57cff',
+        '--grad-title': 'linear-gradient(180deg,#ffe0b8 0%,#ff8c3a 100%)',
+        '--ink': '#f3eaf6',
+        '--ink-soft': 'rgba(243,234,246,.8)',
+        '--ink-faint': 'rgba(243,234,246,.58)',
+        '--hairline': 'rgba(243,234,246,.16)',
+        '--hairline-strong': 'rgba(243,234,246,.32)',
+        '--surface': '#2b1e40'
+      },
+      palette: ['#ff8c3a', '#ffd166', '#b57cff', '#7ed957', '#f3eaf6']
+    },
+    /* 烟雨：青灰雾 + 竹青（浅色主题；清明/端午/道歉/康复/冬日） */
+    mist: {
+      label: '烟雨',
+      swatch: ['#5f8a80', '#eef2f0'],
+      light: true,
+      vars: {
+        '--bg-0': '#eef3f1',
+        '--bg-1': '#e2ebe7',
+        '--bg-2': '#cfded8',
+        '--wash': 'rgba(95,138,128,.14)',
+        '--accent': '#4e7d72',
+        '--accent-2': '#9aae9f',
+        '--grad-title': 'linear-gradient(180deg,#335048 0%,#4e7d72 100%)',
+        '--ink': '#263d36',
+        '--ink-soft': 'rgba(38,61,54,.78)',
+        '--ink-faint': 'rgba(38,61,54,.62)',
+        '--hairline': 'rgba(38,61,54,.14)',
+        '--hairline-strong': 'rgba(38,61,54,.3)',
+        '--surface': '#f8fbfa'
+      },
+      palette: ['#5f8a80', '#9fc0b4', '#7a9c8f', '#4e7d72', '#c2d2c8']
     }
   };
 
