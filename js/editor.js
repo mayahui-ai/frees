@@ -32,6 +32,7 @@
     swTrail: $('swTrail'),
     themeGroup: $('themeGroup'),
     effectGroup: $('effectGroup'),
+    motifGroup: $('motifGroup'),
     fontGroup: $('fontGroup'),
     fDensity: $('fDensity'),
     densityVal: $('densityVal'),
@@ -125,8 +126,8 @@
   var state = preloaded ? C.fromHash(location.hash)
     : (restored ? C.sanitize(draft) : C.defaults());
   var dirty = (preloaded || restored)
-    ? { to: true, title: true, message: true, from: true, notes: true }
-    : { to: false, title: false, message: false, from: false, notes: false };
+    ? { to: true, title: true, message: true, from: true, notes: true, theme: true, effect: true, motif: true }
+    : { to: false, title: false, message: false, from: false, notes: false, theme: false, effect: false, motif: false };
   var previewReady = false;
   var syncTimer = null;
 
@@ -183,7 +184,9 @@
       /* 套用样式与文案，但保留用户已填的收件人与署名 */
       var keep = { to: state.to, from: state.from };
       state = C.sanitize(Object.assign({}, state, tpl.cfg, keep));
+      state.motif = 'auto';  // 装饰跟随模板场景自动配
       dirty.title = true; dirty.message = true; dirty.notes = true;
+      dirty.theme = true; dirty.effect = true; dirty.motif = false;
       els.title.value = state.title;
       els.message.value = state.message;
       fillNotes();
@@ -247,6 +250,11 @@
       if (!dirty.title) { state.title = p.title; els.title.value = p.title; }
       if (!dirty.message) { state.message = p.message; els.message.value = p.message; updateCount(); }
       if (!dirty.notes && p.notes) { state.notes = p.notes.slice(); fillNotes(); }
+      /* 节日氛围联动：主题/粒子/装饰未手动改过时，跟随场景自动切换 */
+      if (!dirty.theme && item.theme) { state.theme = item.theme; }
+      if (!dirty.effect && item.effect) { state.effect = item.effect; }
+      if (!dirty.motif) { state.motif = 'auto'; }  // 装饰回到"跟随节日"，由场景决定具体元素
+      markChecks();
       scheduleSync();
     });
     els.occasionGroup.appendChild(label);
@@ -441,6 +449,7 @@
     input.addEventListener('change', function () {
       if (!input.checked) return;
       state.theme = t.name;
+      dirty.theme = true;  // 手动选主题后，不再被场景切换覆盖
       scheduleSync();
     });
     els.themeGroup.appendChild(label);
@@ -463,10 +472,36 @@
     input.addEventListener('change', function () {
       if (!input.checked) return;
       state.effect = fx.name;
+      dirty.effect = true;  // 手动选粒子后，不再被场景切换覆盖
       scheduleSync();
     });
     els.effectGroup.appendChild(label);
   });
+
+  /* ---------- 节日装饰选项（跟随节日 / 关闭 / 指定元素） ---------- */
+  if (els.motifGroup) {
+    Object.keys(C.MOTIFS).forEach(function (key) {
+      var item = C.MOTIFS[key];
+      var label = document.createElement('label');
+      label.className = 'pill';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'motif';
+      input.value = key;
+      input.checked = key === (state.motif || 'auto');
+      var span = document.createElement('span');
+      span.textContent = item.label;
+      label.appendChild(input);
+      label.appendChild(span);
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        state.motif = key;
+        dirty.motif = true;
+        scheduleSync();
+      });
+      els.motifGroup.appendChild(label);
+    });
+  }
 
   /* ---------- 字体选项 ---------- */
   Object.keys(C.FONTS).forEach(function (key) {
@@ -581,7 +616,7 @@
 
   /* 同步所有单选组的选中态（模板/手气改状态后调用） */
   function markChecks() {
-    ['occasion', 'layout', 'opening', 'oracle', 'gate', 'theme', 'effect', 'font', 'prank'].forEach(function (group) {
+    ['occasion', 'layout', 'opening', 'oracle', 'gate', 'theme', 'effect', 'motif', 'font', 'prank'].forEach(function (group) {
       var inputs = document.querySelectorAll('input[name="' + group + '"]');
       inputs.forEach(function (inp) {
         inp.checked = inp.value === state[group];
@@ -1335,24 +1370,28 @@
   els.lucky.addEventListener('click', function () {
     var occasionKeys = Object.keys(C.OCCASIONS);
     var oc = occasionKeys[(Math.random() * occasionKeys.length) | 0];
+    var scene = C.OCCASIONS[oc];
     var themeKeys = TH.list().map(function (t) { return t.name; });
     var effectKeys = EFFECTS.map(function (f) { return f.name; });
     var fontKeys = Object.keys(C.FONTS);
-    var preset = C.OCCASIONS[oc].preset;
+    var preset = scene.preset;
     state.occasion = oc;
     state.title = preset.title;
     state.message = preset.message;
-    if (preset.notes) { state.notes = preset.notes.slice(); fillNotes(); dirty.notes = false; }
-    state.theme = themeKeys[(Math.random() * themeKeys.length) | 0];
-    state.effect = effectKeys[(Math.random() * effectKeys.length) | 0];
+    if (preset.notes) { state.notes = preset.notes.slice(); fillNotes(); }
+    /* 用场景自带的节日氛围成套切换（主题/粒子/装饰），整体更协调 */
+    state.theme = scene.theme || themeKeys[(Math.random() * themeKeys.length) | 0];
+    state.effect = scene.effect || effectKeys[(Math.random() * effectKeys.length) | 0];
+    state.motif = 'auto';
     state.font = fontKeys[(Math.random() * fontKeys.length) | 0];
     els.title.value = state.title;
     els.message.value = state.message;
-    dirty.title = false; dirty.message = false;
+    dirty.title = false; dirty.message = false; dirty.notes = false;
+    dirty.theme = false; dirty.effect = false; dirty.motif = false;
     updateCount();
     markChecks();
     scheduleSync();
-    window.Hanabi.toast('换了手气：' + C.OCCASIONS[oc].label + ' · ' + TH.get(state.theme).label);
+    window.Hanabi.toast('换了手气：' + scene.label + ' · ' + TH.get(state.theme).label);
   });
 
   /* ============================================================
@@ -1953,7 +1992,11 @@
   els.clearBtn.addEventListener('click', function () {
     try { localStorage.removeItem('hanabi-draft-v1'); } catch (e) { /* 忽略 */ }
     state = C.defaults();
-    dirty = { to: false, title: false, message: false, from: false, notes: false };
+    /* 清空后默认场景是生日，把它的节日氛围一并铺回去，别停留在上一张卡的配色 */
+    var dScene = C.OCCASIONS[state.occasion];
+    if (dScene) { state.theme = dScene.theme || state.theme; state.effect = dScene.effect || state.effect; }
+    state.motif = 'auto';
+    dirty = { to: false, title: false, message: false, from: false, notes: false, theme: false, effect: false, motif: false };
     els.to.value = state.to;
     els.title.value = state.title;
     els.message.value = state.message;
