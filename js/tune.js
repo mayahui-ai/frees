@@ -66,11 +66,15 @@
   /* 场景 → 曲目 */
   var SCENE_SONG = {
     birthday: 'birthday', christmas: 'christmas',
-    newyear: 'joy', yuanxiao: 'joy', dragonboat: 'joy', children: 'joy', move: 'joy',
-    graduation: 'bright', exam: 'bright',
-    love: 'tender', qixi: 'tender', midautumn: 'tender',
+    newyear: 'joy', newyear_eve: 'joy', newyear_day: 'joy', yuanxiao: 'joy',
+    dragonboat: 'joy', children: 'joy', move: 'joy', nationalday: 'joy',
+    labour: 'bright', youth: 'bright', graduation: 'bright', exam: 'bright', promotion: 'bright',
+    love: 'tender', qixi: 'tender', midautumn: 'tender', valentine: 'tender',
+    love520: 'tender', wedding: 'tender',
     thanks: 'warm', teacher: 'warm', mothers: 'warm', fathers: 'warm', universal: 'warm',
-    sorry: 'calm', comfort: 'calm'
+    womens: 'warm', thanksgiving: 'warm', chongyang: 'warm', spring: 'warm', autumn: 'warm',
+    halloween: 'joy', recovery: 'calm', sorry: 'calm', comfort: 'calm',
+    qingming: 'calm', winter: 'calm'
   };
 
   function freqOf(m) { return 440 * Math.pow(2, (m - 69) / 12); }
