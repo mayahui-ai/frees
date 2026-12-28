@@ -1932,17 +1932,101 @@ body.letter-mode .photo-wrap { display: none; }
  * 帖号签语：结尾浮现的一句
  * ============================================================ */
 .fortune {
-  margin-top: 16px;
-  font-size: 12px;
-  letter-spacing: .22em;
-  text-indent: .22em;
-  color: var(--ink-faint);
+  margin-top: 20px;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(10px);
   transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
 }
 .fortune.show { opacity: 1; transform: none; }
-.fortune b { font-family: var(--font-mono); font-weight: 600; font-size: 10.5px; letter-spacing: .14em; color: var(--accent); margin-right: .5em; }
+
+/* 签文卡：一张从签筒抽出的签牌，印章 + 星级 + 签语 + 解读 + 帖号 */
+.fortune-card {
+  position: relative;
+  width: min(300px, 86%);
+  margin: 0 auto;
+  padding: 24px 22px 18px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg-0) 92%, transparent);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+  box-shadow: 0 10px 26px rgba(30, 32, 26, .08), inset 0 0 0 5px color-mix(in srgb, var(--bg-0) 80%, transparent);
+}
+/* 签牌顶端的一小段红绳 / 挂孔 */
+.fortune-card::before {
+  content: '';
+  position: absolute;
+  top: 9px; left: 50%;
+  transform: translateX(-50%);
+  width: 30px; height: 3px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  opacity: .7;
+}
+.fortune.show .fortune-card { animation: fortuneUnfold .7s var(--settle) both; }
+@keyframes fortuneUnfold {
+  0%   { opacity: 0; transform: translateY(16px) scale(.94) rotateX(-7deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* 签头：印章 + 星级 */
+.fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fc-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  background: var(--accent-2);
+  color: var(--bg-0);
+  font-family: var(--font-song);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  border-radius: 2px;
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--accent-2) 42%, transparent);
+}
+.fortune.show .fc-seal { animation: sealStamp .45s var(--settle) .3s both; }
+@keyframes sealStamp {
+  0%   { opacity: 0; transform: rotate(-4deg) scale(1.9); }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+.fc-stars { display: inline-flex; gap: 3px; }
+.fc-stars i { font-style: normal; font-size: 12px; color: var(--hairline-strong); }
+.fc-stars i.on { color: var(--accent-2); }
+/* 签语大字 */
+.fc-text {
+  font-family: var(--font-song);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 2px 0 14px;
+}
+/* 签文解读 */
+.fc-note {
+  font-size: 11.5px;
+  line-height: 1.9;
+  letter-spacing: .03em;
+  color: var(--ink-faint);
+  padding: 0 2px;
+}
+/* 帖号落款 */
+.fc-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+}
+.fc-foot b { font-weight: 600; color: var(--accent); margin-right: .5em; }
 
 /* 编辑器寄出页：签语预览 */
 .fortune-link {
@@ -2369,6 +2453,7 @@ body.no-oracle .fortune { display: none !important; }
   .editor-page .bg::before, .open-ground, .brand-mark path, .btn-rec.rec::before { animation: none !important; }
   .site-head, .tabs, .pane.p-active, .letter-demo { animation: none !important; }
   .photo-wrap, .fortune { opacity: 1 !important; transform: none !important; }
+  .fortune-card, .fc-seal { animation: none !important; }
   /* 新增交互件同样退场动画，只留瞬时状态变化 */
   .oracle { opacity: 1 !important; transform: none !important; }
   .oracle-cup.shaking { animation: none !important; }
