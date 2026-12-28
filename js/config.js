@@ -923,8 +923,28 @@
     universal: ['心想事成', '万事胜意', '一切顺利', '美好发生', '如愿以偿', '好运常伴']
   };
 
-  /* 返回 { no: 'NO.xxxx', text: '签语' }；同一链接永远同一句。
-   * 传入 occasion 时优先抽该场景的专属签语。 */
+  /* ---------- 签级：由签号确定性推出，同一链接永远同一级 ---------- */
+  var FORTUNE_GRADES = [
+    { min: 0,  name: '上上签', en: 'BEST',  stars: 3, desc: '所求皆遂，天时地利，放手去做吧' },
+    { min: 1,  name: '上签',   en: 'GREAT', stars: 3, desc: '吉星高照，好事将至，稳步向前' },
+    { min: 2,  name: '中签',   en: 'GOOD',  stars: 2, desc: '平顺安稳，小有所得，静待花开' },
+    { min: 3,  name: '平签',   en: 'CALM',  stars: 1, desc: '云淡风轻，顺其自然，自有安排' }
+  ];
+  /* 签文解读：按签号落到一句的具体注脚，让"一句话"变成"一张签" */
+  var FORTUNE_NOTES = [
+    '此刻的这份心意，已被好好收好；往后的日子，会一点点兑现。',
+    '别急着赶路，你想要的，正在朝你慢慢走来。',
+    '愿你把今天的好心情，存进很长很长的以后。',
+    '想着你的人，隔着山海，也把祝福送到了这里。',
+    '所有的等待都有回响，这一步，刚好落在好事上。',
+    '把烦恼交给风，把笑容留给自己，接下来都是好日子。',
+    '心里有光的人，走到哪里，哪里就亮一点。',
+    '这一签写的是：你值得被认真对待，也被温柔惦记。'
+  ];
+
+  /* 返回 { no: 'NO.xxxx', text: '签语', grade: {...}, note: '解读' }；同一链接永远同一句。
+   * 传入 occasion 时优先抽该场景的专属签语。
+   * grade/note 为新增字段，旧卡/旧调用只用 no/text，天然向后兼容。 */
   /* 解析节日装饰：auto 时取场景配置的 motif；off 或具体值原样返回。
    * 旧卡无 motif 字段 → 默认 auto → 跟随场景，天然向后兼容。 */
   function motifOf(occasion, motif) {
@@ -941,9 +961,14 @@
       n = (n * 31 + s.charCodeAt(i)) % 9973;
     }
     var pool = (occasion && FORTUNES_BY_OCCASION[occasion]) || FORTUNES;
+    /* 签级/解读用不同的取样位，避免与签语索引强相关；依旧确定性 */
+    var grade = FORTUNE_GRADES[(n >> 2) % FORTUNE_GRADES.length];
+    var note = FORTUNE_NOTES[(n >> 4) % FORTUNE_NOTES.length];
     return {
       no: editionOf(code),
-      text: pool[n % pool.length]
+      text: pool[n % pool.length],
+      grade: grade,
+      note: note
     };
   }
 
