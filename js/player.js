@@ -1744,11 +1744,58 @@
   function revealFortune() {
     var f = C.fortuneOf(cfgCode, cfg.occasion);
     el.fortune.textContent = '';
+    /* 签文卡：签级印章 + 星级 + 签语 + 解读，纯 DOM，离线可用 */
+    var card = document.createElement('div');
+    card.className = 'fortune-card';
+
+    var head = document.createElement('div');
+    head.className = 'fc-head';
+    var seal = document.createElement('span');
+    seal.className = 'fc-seal';
+    seal.textContent = f.grade ? f.grade.name : '上签';
+    if (f.grade && f.grade.en) seal.setAttribute('data-en', f.grade.en);
+    head.appendChild(seal);
+    var stars = document.createElement('span');
+    stars.className = 'fc-stars';
+    var starCount = f.grade ? f.grade.stars : 2;
+    for (var si = 0; si < 3; si++) {
+      var st = document.createElement('i');
+      st.className = si < starCount ? 'on' : '';
+      st.textContent = '★';
+      stars.appendChild(st);
+    }
+    head.appendChild(stars);
+    card.appendChild(head);
+
+    var textEl = document.createElement('div');
+    textEl.className = 'fc-text';
+    textEl.textContent = f.text;
+    card.appendChild(textEl);
+
+    var noteEl = document.createElement('div');
+    noteEl.className = 'fc-note';
+    noteEl.textContent = f.note || '';
+    card.appendChild(noteEl);
+
+    var foot = document.createElement('div');
+    foot.className = 'fc-foot';
     var no = document.createElement('b');
     no.textContent = f.no;
-    el.fortune.appendChild(no);
-    el.fortune.appendChild(document.createTextNode('第 ' + f.no.slice(3) + ' 签 · ' + f.text));
+    foot.appendChild(no);
+    foot.appendChild(document.createTextNode('第 ' + f.no.slice(3) + ' 签 · 贺卡'));
+    card.appendChild(foot);
+
+    el.fortune.appendChild(card);
     el.fortune.classList.add('show');
+  }
+  /* 复位到"待抽"：供重抽与"再看一遍"复用，签语本身保持不变 */
+  function resetOracleForRedraw() {
+    oracleState.shakes = 0;
+    oracleState.drawn = false;
+    if (el.fortune) el.fortune.classList.remove('show');
+    if (el.oracleCup) { el.oracleCup.classList.remove('shaking', 'drawn'); void el.oracleCup.offsetWidth; }
+    if (el.blindBox) { el.blindBox.classList.remove('shaking', 'drawn'); void el.blindBox.offsetWidth; }
+    if (el.oracleHint) el.oracleHint.textContent = cfg.oracle === 'blindbox' ? '轻触盲盒 · 摇两下开盒' : '轻触签筒 · 摇两下抽一签';
   }
   function drawFortune() {
     if (oracleState.drawn) return;
@@ -1761,13 +1808,14 @@
       el.blindBox.classList.remove('shaking');
       el.blindBox.classList.add('drawn');
     }
-    if (el.oracleHint) el.oracleHint.textContent = '签到了';
+    if (el.oracleHint) el.oracleHint.textContent = '已签到 · 再摇一次求个安心';
     later(revealFortune, 650);
   }
   if (el.oracle) {
     el.oracle.addEventListener('pointerdown', function (e) {
       e.stopPropagation();
-      if (oracleState.drawn) return;
+      /* 出过签了：再摇一次，重播动画（同一链接仍是同一签） */
+      if (oracleState.drawn) resetOracleForRedraw();
       oracleState.shakes++;
       if (el.oracleCup) {
         el.oracleCup.classList.remove('shaking');
@@ -1782,7 +1830,14 @@
       if (oracleState.shakes >= 2) drawFortune();
     });
     el.oracle.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drawFortune(); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (oracleState.drawn) resetOracleForRedraw();
+        oracleState.shakes++;
+        if (el.oracleCup) { el.oracleCup.classList.remove('shaking'); void el.oracleCup.offsetWidth; el.oracleCup.classList.add('shaking'); }
+        if (el.blindBox) { el.blindBox.classList.remove('shaking'); void el.blindBox.offsetWidth; el.blindBox.classList.add('shaking'); }
+        if (oracleState.shakes >= 2) drawFortune();
+      }
     });
   }
 
